@@ -1,0 +1,32 @@
+SELECT * , '-1' as EXP FROM ConsFATDms  
+WHERE empr_cd_empresa =  3 AND (nofi_dt_Emissao >= '09/01/04' AND nofi_dt_Emissao <= '09/30/04') 
+AND tido_tx_Sigla <> 'NFSE' AND tido_tx_Sigla <> 'NFMU'
+
+
+SELECT    NotasFiscais.nofi_cd_notafiscal, dbo.NotasFiscais.nofi_dt_emissao, dbo.NotasFiscais.nofi_tx_serie, dbo.NotasFiscais.nofi_nr_documento, dbo.NotasFiscais.empr_cd_empresa, 
+                      dbo.TipoDocumentos.tido_tx_Sigla, dbo.NotasFiscais.nofi_tx_status, dbo.NotasFiscais.nofi_vl_valor, dbo.NFCanceladaExtraviada.nfce_tx_Ocorrencia, 
+                      dbo.NFCanceladaExtraviada.nfce_dt_publicacao, dbo.NFCanceladaExtraviada.nfce_tx_OutrosMotivos, 
+                      dbo.ConsFATNotaSubstituta.nofi_dt_emissao AS EmissaoNFSubstituta, dbo.ConsFATNotaSubstituta.nofi_tx_serie AS SerieNFSubstituta, 
+                      dbo.ConsFATNotaSubstituta.nofi_nr_documento AS DocNFSubstituta, dbo.ConsFATNotaSubstituta.tido_tx_Sigla AS TipoDocSubstituta, 
+                      dbo.ConsFATNotaSubstituta.nofi_cd_notafiscal, dbo.ConsFATTotalISS.ValorISS, dbo.NotasFiscais.nofi_tx_TipoMov, dbo.FornClientes.focl_tx_CgcCpf, 
+                      dbo.NotasFiscais.nofi_dt_entrada, dbo.FornClientes.focl_tx_Cidade, dbo.FornClientes.focl_tx_RazaoSocial, 
+                      (CASE WHEN LEFT(dbo.NotasFiscais.nofi_tx_status, 1) = 'X' THEN 'C' WHEN LEFT(dbo.NotasFiscais.nofi_tx_status, 1) 
+                      = 'E' THEN 'E' WHEN dbo.ConsFATTotalISS.ValorISS IS NULL THEN 'P' ELSE 'R' END) SITUACAONOTA
+FROM         dbo.NotasFiscais LEFT OUTER JOIN
+                      dbo.FornClientes ON dbo.NotasFiscais.focl_cd_FornCli = dbo.FornClientes.focl_cd_FornCli LEFT OUTER JOIN
+                      dbo.ConsFATTotalISS ON dbo.NotasFiscais.nofi_nr_fatura = dbo.ConsFATTotalISS.deen_nr_fatura LEFT OUTER JOIN
+                      dbo.ConsFATNotaSubstituta ON dbo.NotasFiscais.nofi_nr_DocSubstituido = dbo.ConsFATNotaSubstituta.nofi_cd_notafiscal LEFT OUTER JOIN
+                      dbo.NFCanceladaExtraviada ON dbo.NotasFiscais.nofi_cd_notafiscal = dbo.NFCanceladaExtraviada.nofi_cd_notafiscal LEFT OUTER JOIN
+                      dbo.TipoDocumentos ON dbo.NotasFiscais.tido_cd_TipoDoc = dbo.TipoDocumentos.tido_cd_TipoDoc
+WHERE    ( (dbo.TipoDocumentos.tido_tx_Sigla = 'NFS') OR
+                      (dbo.TipoDocumentos.tido_tx_Sigla = 'NFFS') OR
+                      (dbo.TipoDocumentos.tido_tx_Sigla = 'NFSS') OR
+                      (dbo.TipoDocumentos.tido_tx_Sigla = 'NFCE') OR
+                      (dbo.TipoDocumentos.tido_tx_Sigla = 'NFFE') OR
+                      (dbo.TipoDocumentos.tido_tx_Sigla = 'NFSE') OR
+                      (dbo.TipoDocumentos.tido_tx_Sigla = 'NFMU'))
+and empr_cd_empresa =  3 AND (NotasFiscais.nofi_dt_Emissao >= '09/01/04' AND NotasFiscais.nofi_dt_Emissao <= '09/30/04') 
+
+
+select * from notasfiscais where nofi_cd_notafiscal = 118262
+select * from ConsFATNotaSubstituta where  nofi_nr_documento = '0000000384'
