@@ -256,7 +256,7 @@ Begin VB.Form FrmNotasFiscais
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   81657857
+         Format          =   101711873
          CurrentDate     =   37460
       End
       Begin VB.Label LblObservacaoDesconto 
@@ -1487,7 +1487,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   81657857
+            Format          =   101711873
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker DtpPagamento 
@@ -1500,7 +1500,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             CheckBox        =   -1  'True
-            Format          =   81657857
+            Format          =   101711873
             CurrentDate     =   37603
          End
          Begin VB.Label LblPagamento 
@@ -1625,59 +1625,59 @@ Begin VB.Form FrmNotasFiscais
       TabCaption(1)   =   "Duplicata"
       TabPicture(1)   =   "FrmNotasFiscais.frx":075D
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "CmdInsereduplicata"
-      Tab(1).Control(1)=   "CmdAlteraduplicata"
-      Tab(1).Control(2)=   "CmdExcluiduplicata"
-      Tab(1).Control(3)=   "TDBGrid2"
-      Tab(1).Control(4)=   "PnlDados1"
-      Tab(1).Control(5)=   "PnlDados1_1"
-      Tab(1).Control(6)=   "LblValorTotal"
-      Tab(1).Control(7)=   "Label14"
+      Tab(1).Control(0)=   "Label14"
+      Tab(1).Control(1)=   "LblValorTotal"
+      Tab(1).Control(2)=   "PnlDados1_1"
+      Tab(1).Control(3)=   "PnlDados1"
+      Tab(1).Control(4)=   "TDBGrid2"
+      Tab(1).Control(5)=   "CmdExcluiduplicata"
+      Tab(1).Control(6)=   "CmdAlteraduplicata"
+      Tab(1).Control(7)=   "CmdInsereduplicata"
       Tab(1).ControlCount=   8
       TabCaption(2)   =   "Descontos"
       TabPicture(2)   =   "FrmNotasFiscais.frx":0779
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "CmdAlteraDesconto"
-      Tab(2).Control(1)=   "CmdExcluiDesconto"
-      Tab(2).Control(2)=   "CmdInsereDesconto"
-      Tab(2).Control(3)=   "TDBGrid1"
-      Tab(2).Control(4)=   "PnlDados2"
-      Tab(2).Control(5)=   "PnlDados2_2"
+      Tab(2).Control(0)=   "PnlDados2_2"
+      Tab(2).Control(1)=   "PnlDados2"
+      Tab(2).Control(2)=   "TDBGrid1"
+      Tab(2).Control(3)=   "CmdInsereDesconto"
+      Tab(2).Control(4)=   "CmdExcluiDesconto"
+      Tab(2).Control(5)=   "CmdAlteraDesconto"
       Tab(2).ControlCount=   6
       TabCaption(3)   =   "Apropriação"
       TabPicture(3)   =   "FrmNotasFiscais.frx":0795
       Tab(3).ControlEnabled=   0   'False
-      Tab(3).Control(0)=   "LblContrato"
-      Tab(3).Control(1)=   "CboContrato"
-      Tab(3).Control(2)=   "PnlDados3_3"
+      Tab(3).Control(0)=   "chbExibirContratosInativos"
+      Tab(3).Control(1)=   "FraTipoApropriacao"
+      Tab(3).Control(2)=   "TabApropriacao"
       Tab(3).Control(3)=   "PnlDados3"
-      Tab(3).Control(4)=   "TabApropriacao"
-      Tab(3).Control(5)=   "FraTipoApropriacao"
-      Tab(3).Control(6)=   "chbExibirContratosInativos"
+      Tab(3).Control(4)=   "PnlDados3_3"
+      Tab(3).Control(5)=   "CboContrato"
+      Tab(3).Control(6)=   "LblContrato"
       Tab(3).ControlCount=   7
       TabCaption(4)   =   "Documentos"
       TabPicture(4)   =   "FrmNotasFiscais.frx":07B1
       Tab(4).ControlEnabled=   0   'False
-      Tab(4).Control(0)=   "CmdVisualizarCRINSS"
-      Tab(4).Control(1)=   "CmdProcurarCRINSS"
-      Tab(4).Control(2)=   "CmdVisualizarCRISS"
-      Tab(4).Control(3)=   "CmdProcurarCRISS"
-      Tab(4).Control(4)=   "txtArquivoCRISS"
-      Tab(4).Control(5)=   "CmdProcurarRM"
-      Tab(4).Control(6)=   "CmdVisualizarRM"
-      Tab(4).Control(7)=   "CmdVisualizarNF"
-      Tab(4).Control(8)=   "CmdVisualizarBM"
-      Tab(4).Control(9)=   "CmdProcurarNF"
-      Tab(4).Control(10)=   "CmdProcurarBM"
-      Tab(4).Control(11)=   "TxtArquivoBM"
-      Tab(4).Control(12)=   "txtArquivoNF"
-      Tab(4).Control(13)=   "TxtArquivoRM"
-      Tab(4).Control(14)=   "txtArquivoCRINSS"
-      Tab(4).Control(15)=   "Label5"
-      Tab(4).Control(16)=   "Label4"
-      Tab(4).Control(17)=   "Label2"
-      Tab(4).Control(18)=   "Label1"
-      Tab(4).Control(19)=   "LblNomeArquivo"
+      Tab(4).Control(0)=   "LblNomeArquivo"
+      Tab(4).Control(1)=   "Label1"
+      Tab(4).Control(2)=   "Label2"
+      Tab(4).Control(3)=   "Label4"
+      Tab(4).Control(4)=   "Label5"
+      Tab(4).Control(5)=   "txtArquivoCRINSS"
+      Tab(4).Control(6)=   "TxtArquivoRM"
+      Tab(4).Control(7)=   "txtArquivoNF"
+      Tab(4).Control(8)=   "TxtArquivoBM"
+      Tab(4).Control(9)=   "CmdProcurarBM"
+      Tab(4).Control(10)=   "CmdProcurarNF"
+      Tab(4).Control(11)=   "CmdVisualizarBM"
+      Tab(4).Control(12)=   "CmdVisualizarNF"
+      Tab(4).Control(13)=   "CmdVisualizarRM"
+      Tab(4).Control(14)=   "CmdProcurarRM"
+      Tab(4).Control(15)=   "txtArquivoCRISS"
+      Tab(4).Control(16)=   "CmdProcurarCRISS"
+      Tab(4).Control(17)=   "CmdVisualizarCRISS"
+      Tab(4).Control(18)=   "CmdProcurarCRINSS"
+      Tab(4).Control(19)=   "CmdVisualizarCRINSS"
       Tab(4).ControlCount=   20
       Begin VB.CommandButton CmdVisualizarCRINSS 
          Caption         =   "Visualizar"
@@ -2140,14 +2140,14 @@ Begin VB.Form FrmNotasFiscais
          TabCaption(1)   =   "Com Distribuição"
          TabPicture(1)   =   "FrmNotasFiscais.frx":0821
          Tab(1).ControlEnabled=   0   'False
-         Tab(1).Control(0)=   "Label11"
-         Tab(1).Control(1)=   "LblValorTotalDistrib"
-         Tab(1).Control(2)=   "Label13"
-         Tab(1).Control(3)=   "LblValorNota"
-         Tab(1).Control(4)=   "TDBGrid3"
-         Tab(1).Control(5)=   "CmdAlteraDistribuicao"
-         Tab(1).Control(6)=   "CmdRemoverDistribuicao"
-         Tab(1).Control(7)=   "CmdInsereDistribuicao"
+         Tab(1).Control(0)=   "CmdInsereDistribuicao"
+         Tab(1).Control(1)=   "CmdRemoverDistribuicao"
+         Tab(1).Control(2)=   "CmdAlteraDistribuicao"
+         Tab(1).Control(3)=   "TDBGrid3"
+         Tab(1).Control(4)=   "LblValorNota"
+         Tab(1).Control(5)=   "Label13"
+         Tab(1).Control(6)=   "LblValorTotalDistrib"
+         Tab(1).Control(7)=   "Label11"
          Tab(1).ControlCount=   8
          Begin Threed.SSFrame FraApropriacao 
             Height          =   1875
@@ -2821,7 +2821,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   81657857
+            Format          =   101711873
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker DtpEmissao 
@@ -2834,7 +2834,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   81657857
+            Format          =   101711873
             CurrentDate     =   37460
          End
          Begin MSAdodcLib.Adodc Adodc1 
@@ -7734,8 +7734,8 @@ Private Sub ImportaXML(arq As String)
                                 Set objNoInterno = objSubNode3.selectSingleNode("ValorIr")
                                 ValorIr = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
                                 
-                                Set objNoInterno = objSubNode3.selectSingleNode("ValorIss")
-                                ValorIss = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
+'                                Set objNoInterno = objSubNode3.selectSingleNode("ValorIss")
+'                                ValorIss = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
                                 
                                 Set objNoInterno = objSubNode3.selectSingleNode("ValorCofins")
                                 ValorCofins = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
@@ -8567,6 +8567,13 @@ Private Sub CmdGravar_Click()
     Else    'Alteração
         SubQOpenRecordset ResFormulario, "SELECT * FROM NotasFiscais WHERE nofi_cd_notafiscal = " & Chave, Dinamico
         xNumFat = ResFormulario!nofi_nr_fatura
+    End If
+  
+    If CboContrato.BoundText = "" Then
+        MsgBox "Não foi possível realizar operação. O contrato deve ser preenchido", vbCritical, "ATENÇÃO"
+        Me.MousePointer = vbDefault
+        CmdGravar.Enabled = True
+        Exit Sub
     End If
   
     ResFormulario!nofi_dt_emissao = Format$(DtpEmissao.Value, "DD/MM/YY")
