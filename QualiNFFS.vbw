@@ -82,4 +82,4 @@ FrmRelNotasFiscaisFiscalizacao = 0, 0, 0, 0, C, 50, 50, 854, 485, C
 TelaNotasFiscais = 498, 124, 1567, 768, C, 228, 48, 880, 455, C
 TelaImpostos = -153, 121, 647, 569, C, 151, 90, 668, 534, C
 TelaExpFornecedoresDominio = 0, 0, 0, 0, C, 125, 125, 929, 560, C
-FrmNotasFiscais = -486, 70, 898, 803, Z, 58, 26, 921, 559, C
+FrmNotasFiscais = 164, 46, 1548, 779, , 58, 26, 921, 559, C
