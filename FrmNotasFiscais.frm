@@ -80,7 +80,7 @@ Begin VB.Form FrmNotasFiscais
          Height          =   315
          ItemData        =   "FrmNotasFiscais.frx":0000
          Left            =   960
-         List            =   "FrmNotasFiscais.frx":002E
+         List            =   "FrmNotasFiscais.frx":0031
          TabIndex        =   148
          Top             =   240
          Width           =   3615
@@ -230,7 +230,7 @@ Begin VB.Form FrmNotasFiscais
          _Version        =   393216
       End
       Begin MSDataListLib.DataCombo CboDescontos 
-         Bindings        =   "FrmNotasFiscais.frx":00BB
+         Bindings        =   "FrmNotasFiscais.frx":00C7
          DataField       =   "desc_tx_tipo"
          Height          =   315
          Left            =   1575
@@ -256,7 +256,7 @@ Begin VB.Form FrmNotasFiscais
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   101711873
+         Format          =   123797505
          CurrentDate     =   37460
       End
       Begin VB.Label LblObservacaoDesconto 
@@ -996,7 +996,7 @@ Begin VB.Form FrmNotasFiscais
          PromptChar      =   "_"
       End
       Begin MSDataListLib.DataCombo CboPlanoContas2 
-         Bindings        =   "FrmNotasFiscais.frx":00D8
+         Bindings        =   "FrmNotasFiscais.frx":00E4
          Height          =   330
          Left            =   2325
          TabIndex        =   120
@@ -1033,7 +1033,7 @@ Begin VB.Form FrmNotasFiscais
          PromptChar      =   " "
       End
       Begin MSDataListLib.DataCombo CboPcr2 
-         Bindings        =   "FrmNotasFiscais.frx":00EF
+         Bindings        =   "FrmNotasFiscais.frx":00FB
          Height          =   330
          Left            =   2325
          TabIndex        =   122
@@ -1058,7 +1058,7 @@ Begin VB.Form FrmNotasFiscais
          EndProperty
       End
       Begin MSDataListLib.DataCombo CboIdentificador 
-         Bindings        =   "FrmNotasFiscais.frx":0104
+         Bindings        =   "FrmNotasFiscais.frx":0110
          Height          =   315
          Left            =   5265
          TabIndex        =   123
@@ -1083,8 +1083,8 @@ Begin VB.Form FrmNotasFiscais
          _ExtentX        =   635
          _ExtentY        =   556
          _StockProps     =   78
-         MouseIcon       =   "FrmNotasFiscais.frx":0123
-         Picture         =   "FrmNotasFiscais.frx":0575
+         MouseIcon       =   "FrmNotasFiscais.frx":012F
+         Picture         =   "FrmNotasFiscais.frx":0581
       End
       Begin VB.Label LblCC 
          Alignment       =   1  'Right Justify
@@ -1272,9 +1272,9 @@ Begin VB.Form FrmNotasFiscais
          BevelOuter      =   0
          Begin VB.ComboBox CboStatusduplicata 
             Height          =   315
-            ItemData        =   "FrmNotasFiscais.frx":0687
+            ItemData        =   "FrmNotasFiscais.frx":0693
             Left            =   6180
-            List            =   "FrmNotasFiscais.frx":0691
+            List            =   "FrmNotasFiscais.frx":069D
             Style           =   2  'Dropdown List
             TabIndex        =   90
             Top             =   105
@@ -1282,9 +1282,9 @@ Begin VB.Form FrmNotasFiscais
          End
          Begin VB.ComboBox CboTipoPagto2 
             Height          =   315
-            ItemData        =   "FrmNotasFiscais.frx":06AF
+            ItemData        =   "FrmNotasFiscais.frx":06BB
             Left            =   1875
-            List            =   "FrmNotasFiscais.frx":06C8
+            List            =   "FrmNotasFiscais.frx":06D4
             Style           =   2  'Dropdown List
             TabIndex        =   89
             Top             =   570
@@ -1314,7 +1314,7 @@ Begin VB.Form FrmNotasFiscais
             Width           =   1515
          End
          Begin MSDataListLib.DataCombo CboCCorrente2 
-            Bindings        =   "FrmNotasFiscais.frx":0722
+            Bindings        =   "FrmNotasFiscais.frx":072E
             Height          =   330
             Left            =   1860
             TabIndex        =   91
@@ -1487,7 +1487,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   101711873
+            Format          =   123797505
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker DtpPagamento 
@@ -1500,7 +1500,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             CheckBox        =   -1  'True
-            Format          =   101711873
+            Format          =   123797505
             CurrentDate     =   37603
          End
          Begin VB.Label LblPagamento 
@@ -1606,24 +1606,20 @@ Begin VB.Form FrmNotasFiscais
       _ExtentY        =   8440
       _Version        =   393216
       Tabs            =   5
+      Tab             =   3
       TabsPerRow      =   5
       TabHeight       =   520
       TabCaption(0)   =   "Dados Gerais"
-      TabPicture(0)   =   "FrmNotasFiscais.frx":0741
-      Tab(0).ControlEnabled=   -1  'True
-      Tab(0).Control(0)=   "SSPanel1(0)"
-      Tab(0).Control(0).Enabled=   0   'False
-      Tab(0).Control(1)=   "PanNumDoc"
-      Tab(0).Control(1).Enabled=   0   'False
+      TabPicture(0)   =   "FrmNotasFiscais.frx":074D
+      Tab(0).ControlEnabled=   0   'False
+      Tab(0).Control(0)=   "TabItens"
+      Tab(0).Control(1)=   "PanNotasFiscais"
       Tab(0).Control(2)=   "PanStatus"
-      Tab(0).Control(2).Enabled=   0   'False
-      Tab(0).Control(3)=   "PanNotasFiscais"
-      Tab(0).Control(3).Enabled=   0   'False
-      Tab(0).Control(4)=   "TabItens"
-      Tab(0).Control(4).Enabled=   0   'False
+      Tab(0).Control(3)=   "PanNumDoc"
+      Tab(0).Control(4)=   "SSPanel1(0)"
       Tab(0).ControlCount=   5
       TabCaption(1)   =   "Duplicata"
-      TabPicture(1)   =   "FrmNotasFiscais.frx":075D
+      TabPicture(1)   =   "FrmNotasFiscais.frx":0769
       Tab(1).ControlEnabled=   0   'False
       Tab(1).Control(0)=   "Label14"
       Tab(1).Control(1)=   "LblValorTotal"
@@ -1635,7 +1631,7 @@ Begin VB.Form FrmNotasFiscais
       Tab(1).Control(7)=   "CmdInsereduplicata"
       Tab(1).ControlCount=   8
       TabCaption(2)   =   "Descontos"
-      TabPicture(2)   =   "FrmNotasFiscais.frx":0779
+      TabPicture(2)   =   "FrmNotasFiscais.frx":0785
       Tab(2).ControlEnabled=   0   'False
       Tab(2).Control(0)=   "PnlDados2_2"
       Tab(2).Control(1)=   "PnlDados2"
@@ -1645,18 +1641,25 @@ Begin VB.Form FrmNotasFiscais
       Tab(2).Control(5)=   "CmdAlteraDesconto"
       Tab(2).ControlCount=   6
       TabCaption(3)   =   "Apropriação"
-      TabPicture(3)   =   "FrmNotasFiscais.frx":0795
-      Tab(3).ControlEnabled=   0   'False
-      Tab(3).Control(0)=   "chbExibirContratosInativos"
-      Tab(3).Control(1)=   "FraTipoApropriacao"
-      Tab(3).Control(2)=   "TabApropriacao"
+      TabPicture(3)   =   "FrmNotasFiscais.frx":07A1
+      Tab(3).ControlEnabled=   -1  'True
+      Tab(3).Control(0)=   "LblContrato"
+      Tab(3).Control(0).Enabled=   0   'False
+      Tab(3).Control(1)=   "CboContrato"
+      Tab(3).Control(1).Enabled=   0   'False
+      Tab(3).Control(2)=   "PnlDados3_3"
+      Tab(3).Control(2).Enabled=   0   'False
       Tab(3).Control(3)=   "PnlDados3"
-      Tab(3).Control(4)=   "PnlDados3_3"
-      Tab(3).Control(5)=   "CboContrato"
-      Tab(3).Control(6)=   "LblContrato"
+      Tab(3).Control(3).Enabled=   0   'False
+      Tab(3).Control(4)=   "TabApropriacao"
+      Tab(3).Control(4).Enabled=   0   'False
+      Tab(3).Control(5)=   "FraTipoApropriacao"
+      Tab(3).Control(5).Enabled=   0   'False
+      Tab(3).Control(6)=   "chbExibirContratosInativos"
+      Tab(3).Control(6).Enabled=   0   'False
       Tab(3).ControlCount=   7
       TabCaption(4)   =   "Documentos"
-      TabPicture(4)   =   "FrmNotasFiscais.frx":07B1
+      TabPicture(4)   =   "FrmNotasFiscais.frx":07BD
       Tab(4).ControlEnabled=   0   'False
       Tab(4).Control(0)=   "LblNomeArquivo"
       Tab(4).Control(1)=   "Label1"
@@ -1741,7 +1744,7 @@ Begin VB.Form FrmNotasFiscais
       Begin VB.CheckBox chbExibirContratosInativos 
          Caption         =   "Exibir Contratos Inativos"
          Height          =   255
-         Left            =   -73920
+         Left            =   1080
          TabIndex        =   146
          Top             =   1440
          Width           =   2895
@@ -1796,7 +1799,7 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin TabDlg.SSTab TabItens 
          Height          =   2205
-         Left            =   150
+         Left            =   -74850
          TabIndex        =   67
          Top             =   2475
          Width           =   9135
@@ -1807,7 +1810,7 @@ Begin VB.Form FrmNotasFiscais
          TabsPerRow      =   2
          TabHeight       =   520
          TabCaption(0)   =   "Itens da Nota"
-         TabPicture(0)   =   "FrmNotasFiscais.frx":07CD
+         TabPicture(0)   =   "FrmNotasFiscais.frx":07D9
          Tab(0).ControlEnabled=   -1  'True
          Tab(0).Control(0)=   "GrdItensNota"
          Tab(0).Control(0).Enabled=   0   'False
@@ -1821,7 +1824,7 @@ Begin VB.Form FrmNotasFiscais
          Tab(0).Control(4).Enabled=   0   'False
          Tab(0).ControlCount=   5
          TabCaption(1)   =   "Observação"
-         TabPicture(1)   =   "FrmNotasFiscais.frx":07E9
+         TabPicture(1)   =   "FrmNotasFiscais.frx":07F5
          Tab(1).ControlEnabled=   0   'False
          Tab(1).Control(0)=   "TxtObservacao"
          Tab(1).ControlCount=   1
@@ -2062,7 +2065,7 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin Threed.SSFrame FraTipoApropriacao 
          Height          =   570
-         Left            =   -70200
+         Left            =   4800
          TabIndex        =   50
          Top             =   1260
          Width           =   4350
@@ -2121,7 +2124,7 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin TabDlg.SSTab TabApropriacao 
          Height          =   2820
-         Left            =   -74850
+         Left            =   150
          TabIndex        =   41
          Top             =   1860
          Width           =   9030
@@ -2132,13 +2135,13 @@ Begin VB.Form FrmNotasFiscais
          TabsPerRow      =   2
          TabHeight       =   520
          TabCaption(0)   =   "Apropriação Simples"
-         TabPicture(0)   =   "FrmNotasFiscais.frx":0805
+         TabPicture(0)   =   "FrmNotasFiscais.frx":0811
          Tab(0).ControlEnabled=   -1  'True
          Tab(0).Control(0)=   "FraApropriacao"
          Tab(0).Control(0).Enabled=   0   'False
          Tab(0).ControlCount=   1
          TabCaption(1)   =   "Com Distribuição"
-         TabPicture(1)   =   "FrmNotasFiscais.frx":0821
+         TabPicture(1)   =   "FrmNotasFiscais.frx":082D
          Tab(1).ControlEnabled=   0   'False
          Tab(1).Control(0)=   "CmdInsereDistribuicao"
          Tab(1).Control(1)=   "CmdRemoverDistribuicao"
@@ -2169,7 +2172,7 @@ Begin VB.Form FrmNotasFiscais
                Strikethrough   =   0   'False
             EndProperty
             Begin MSDataListLib.DataCombo CboIdentificador2 
-               Bindings        =   "FrmNotasFiscais.frx":083D
+               Bindings        =   "FrmNotasFiscais.frx":0849
                Height          =   315
                Left            =   1635
                TabIndex        =   54
@@ -2198,7 +2201,7 @@ Begin VB.Form FrmNotasFiscais
                PromptChar      =   "_"
             End
             Begin MSDataListLib.DataCombo CboPlanoContas 
-               Bindings        =   "FrmNotasFiscais.frx":085C
+               Bindings        =   "FrmNotasFiscais.frx":0868
                Height          =   330
                Left            =   2610
                TabIndex        =   56
@@ -2235,7 +2238,7 @@ Begin VB.Form FrmNotasFiscais
                PromptChar      =   " "
             End
             Begin MSDataListLib.DataCombo CboPcr 
-               Bindings        =   "FrmNotasFiscais.frx":0873
+               Bindings        =   "FrmNotasFiscais.frx":087F
                Height          =   330
                Left            =   2610
                TabIndex        =   58
@@ -2269,8 +2272,8 @@ Begin VB.Form FrmNotasFiscais
                _ExtentX        =   635
                _ExtentY        =   582
                _StockProps     =   78
-               MouseIcon       =   "FrmNotasFiscais.frx":0888
-               Picture         =   "FrmNotasFiscais.frx":0CDA
+               MouseIcon       =   "FrmNotasFiscais.frx":0894
+               Picture         =   "FrmNotasFiscais.frx":0CE6
             End
             Begin VB.Label LblPcr 
                Alignment       =   1  'Right Justify
@@ -2738,7 +2741,7 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin Threed.SSPanel PanNotasFiscais 
          Height          =   1455
-         Left            =   150
+         Left            =   -74850
          TabIndex        =   16
          Top             =   960
          Width           =   9110
@@ -2782,7 +2785,7 @@ Begin VB.Form FrmNotasFiscais
             Width           =   495
          End
          Begin MSDataListLib.DataCombo CboHistorico 
-            Bindings        =   "FrmNotasFiscais.frx":0DEC
+            Bindings        =   "FrmNotasFiscais.frx":0DF8
             Height          =   315
             Left            =   1080
             TabIndex        =   5
@@ -2808,8 +2811,8 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   582
             _StockProps     =   78
             Enabled         =   0   'False
-            MouseIcon       =   "FrmNotasFiscais.frx":0E07
-            Picture         =   "FrmNotasFiscais.frx":1259
+            MouseIcon       =   "FrmNotasFiscais.frx":0E13
+            Picture         =   "FrmNotasFiscais.frx":1265
          End
          Begin MSComCtl2.DTPicker DtpEntrada 
             Height          =   315
@@ -2821,7 +2824,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   101711873
+            Format          =   123797505
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker DtpEmissao 
@@ -2834,7 +2837,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   101711873
+            Format          =   123797505
             CurrentDate     =   37460
          End
          Begin MSAdodcLib.Adodc Adodc1 
@@ -2885,7 +2888,7 @@ Begin VB.Form FrmNotasFiscais
             _Version        =   393216
          End
          Begin MSDataListLib.DataCombo CboFornecedor 
-            Bindings        =   "FrmNotasFiscais.frx":136B
+            Bindings        =   "FrmNotasFiscais.frx":1377
             Height          =   330
             Left            =   840
             TabIndex        =   132
@@ -3736,7 +3739,7 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin Threed.SSPanel PnlDados3 
          Height          =   360
-         Left            =   -74850
+         Left            =   150
          TabIndex        =   34
          Top             =   450
          Width           =   6705
@@ -3757,7 +3760,7 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin Threed.SSPanel PnlDados3_3 
          Height          =   360
-         Left            =   -68100
+         Left            =   6900
          TabIndex        =   35
          Top             =   450
          Width           =   2280
@@ -3778,7 +3781,7 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin Threed.SSPanel PanStatus 
          Height          =   555
-         Left            =   150
+         Left            =   -74850
          TabIndex        =   39
          Top             =   450
          Width           =   3915
@@ -3798,9 +3801,9 @@ Begin VB.Form FrmNotasFiscais
          BevelInner      =   2
          Begin VB.ComboBox CboStatus 
             Height          =   315
-            ItemData        =   "FrmNotasFiscais.frx":1387
+            ItemData        =   "FrmNotasFiscais.frx":1393
             Left            =   960
-            List            =   "FrmNotasFiscais.frx":1391
+            List            =   "FrmNotasFiscais.frx":139D
             Style           =   2  'Dropdown List
             TabIndex        =   0
             Top             =   120
@@ -3827,7 +3830,7 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin Threed.SSPanel PanNumDoc 
          Height          =   450
-         Left            =   6990
+         Left            =   -68010
          TabIndex        =   63
          Top             =   450
          Visible         =   0   'False
@@ -3852,7 +3855,7 @@ Begin VB.Form FrmNotasFiscais
       Begin Threed.SSPanel SSPanel1 
          Height          =   495
          Index           =   0
-         Left            =   4065
+         Left            =   -70935
          TabIndex        =   64
          Top             =   450
          Width           =   2895
@@ -3900,9 +3903,9 @@ Begin VB.Form FrmNotasFiscais
          End
       End
       Begin MSDataListLib.DataCombo CboContrato 
-         Bindings        =   "FrmNotasFiscais.frx":13AF
+         Bindings        =   "FrmNotasFiscais.frx":13BB
          Height          =   330
-         Left            =   -73905
+         Left            =   1095
          TabIndex        =   130
          Top             =   900
          Width           =   8085
@@ -4086,7 +4089,7 @@ Begin VB.Form FrmNotasFiscais
          EndProperty
          ForeColor       =   &H00000080&
          Height          =   180
-         Left            =   -74850
+         Left            =   150
          TabIndex        =   131
          Top             =   960
          Width           =   825
@@ -6879,7 +6882,7 @@ On Error GoTo TrataErro
                     
                 Next objNode
                 
-                ElseIf CboOrigem.Text = "FORTALEZA" Or CboOrigem.Text = "ICAPUI" Or CboOrigem.Text = "VITORIA" Or CboOrigem.Text = "UBERABA" Or CboOrigem.Text = "PARACURU" Or CboOrigem.Text = "MOSSORO" Then
+                ElseIf CboOrigem.Text = "FORTALEZA" Or CboOrigem.Text = "ICAPUI" Or CboOrigem.Text = "VITORIA" Or CboOrigem.Text = "UBERABA" Or CboOrigem.Text = "PARACURU" Or CboOrigem.Text = "MOSSORO" Or CboOrigem.Text = "CUBATAO" Then
                     ImportaXML (DlgAbrirFigura.FileName)
                 End If
          End If
@@ -7782,6 +7785,192 @@ Private Sub ImportaXML(arq As String)
                          LblTotalItens = Format(FunSomaItens, "standard")
 
                         Set objSubNodeList2 = objSubNode1.selectNodes("//TomadorServico//IdentificacaoTomador//CpfCnpj")
+
+                        For Each objSubNode2 In objSubNodeList2
+
+                            Set objNoInterno = objSubNode2.selectSingleNode("Cnpj")
+                            
+                            'Fornecedor
+                            DatFornecedor.Recordset.MoveFirst
+                            Achou = False
+                                While Not DatFornecedor.Recordset.EOF And Achou = False
+
+                                    If Replace(Replace(Replace(DatFornecedor.Recordset.Fields("focl_tx_CgcCpf").Value, ".", ""), "/", ""), "-", "") = objNoInterno.Text Then
+                                        CboFornecedor.BoundText = DatFornecedor.Recordset.Fields("focl_cd_forncli").Value
+                                        Achou = True
+                                    End If
+
+                                    DatFornecedor.Recordset.MoveNext
+
+                                Wend
+
+                        Next objSubNode2
+                        
+                        If Not (Achou = True) Then
+                        MsgBox "A operação será interrompida. O fornecedor não foi encontrado.", vbCritical, "ATENÇÃO"
+                        cmdNovo_Click
+                        Exit Sub
+                        
+                        End If
+                        
+                            
+                        Achou = False
+
+                        'Duplicata
+                        Banco = Trim(Mid(Mid(descricaoItem, InStr(1, descricaoItem, "Nº") + 1), 2, 4))
+                        Agencia = Trim(Mid(Mid(descricaoItem, InStr(1, descricaoItem, "AG.") + 2), 2, 5))
+                        Conta = Mid(Trim(Mid(descricaoItem, InStr(1, descricaoItem, "C.C") + 4)), 1, 5)
+                        
+                        DatContaCorrente.Recordset.MoveFirst
+                         While Not DatContaCorrente.Recordset.EOF And Achou = False
+                        
+                            If DatContaCorrente.Recordset.Fields("banc_cd_codigo").Value = Banco And DatContaCorrente.Recordset.Fields("coco_cd_agencia").Value = Agencia And DatContaCorrente.Recordset.Fields("coco_tx_conta").Value = Conta Then
+                                TabNotasFiscais.Tab = 1
+                                PrepararInsercao
+                                CboCCorrente2.Text = DatContaCorrente.Recordset.Fields("DESCCOMBO").Value
+                                CboTipoPagto2.Text = "Crédito em Conta"
+                                CmdConfirmaduplicata_Click
+                                TabNotasFiscais.Tab = 0
+                                Achou = True
+                            End If
+                            
+                            DatContaCorrente.Recordset.MoveNext
+                            
+                        Wend
+                        
+                        'Apropriação
+                        If Not DatContrato.Recordset.EOF Then
+                            DatContrato.Recordset.MoveFirst
+                        End If
+                        
+                        
+                        Achou = False
+
+                        While Not DatContrato.Recordset.EOF And Achou = False
+    
+                            If Replace(DatContrato.Recordset.Fields("cofa_tx_contrato").Value, ".", "") = Replace(Replace(Trim(Mid(Mid(descricaoItem, InStr(1, descricaoItem, "INST. CONTRATUAL:") + 18), 1, 17)), ".", ""), Chr(10), "") Then
+                                CboContrato.BoundText = DatContrato.Recordset.Fields("cofa_cd_Codigo").Value
+                                If Not IsNull(DatContrato.Recordset.Fields("cere_cd_estruturado")) Then
+                                    MskPcr.PromptInclude = False
+                                    MskPcr.Text = DatContrato.Recordset.Fields("cere_cd_estruturado").Value
+                                    MskPcr.PromptInclude = True
+                                    MskPcr_LostFocus
+                                End If
+                                Achou = True
+                            End If
+
+                            DatContrato.Recordset.MoveNext
+
+                        Wend
+
+                    Next objSubNode1
+
+                Next objNode
+                
+            ElseIf CboOrigem.Text = "CUBATAO" Then
+            
+                'Identificador
+                CboIdentificador2.BoundText = "9"
+
+                Set objNodeList = xmlDoc.selectNodes("//ConsultarNfseFaixaResposta/ListaNfse/CompNfse/Nfse/InfNfse")
+                    
+                For Each objNode In objNodeList
+                   
+                    'Emissão
+                    Set objNoInterno = objNode.selectSingleNode("//DataEmissao")
+                    DtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
+                    
+                    'Observação
+                    'Set objNoInterno = objNode.selectSingleNode("//OutrasInformacoes")
+                    'TxtObservacao.Text = IIf(Not objNoInterno Is Nothing, objNoInterno.Text, "")
+                    
+                     'Set objNoInterno = objNode.selectSingleNode("//Competencia")
+                        'DtpEntrada.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
+                    
+
+                    'Set objSubNodeList1 = objNode.selectNodes("//Servico")
+                    Set objSubNodeList1 = objNode.selectNodes("//DeclaracaoPrestacaoServico/InfDeclaracaoPrestacaoServico/Servico")
+                    
+                    For Each objSubNode1 In objSubNodeList1
+                        Set objNoInterno = objSubNode1.selectSingleNode("IssRetido")
+                        IssRetido = IIf(Not objNoInterno Is Nothing, objNoInterno.Text, "")
+                        
+                        Set objSubNodeList2 = objSubNode1.selectNodes("//Servico/Valores")
+                        
+                        For Each objSubNode2 In objSubNodeList2
+                            'Set objNoInterno = objSubNode2.selectSingleNode("IssRetido")
+                            'IssRetido = IIf(Not objNoInterno Is Nothing, objNoInterno.Text, "")
+                        
+                            Set objSubNodeList3 = objSubNode2.selectNodes("//Valores")
+                    
+                            For Each objSubNode3 In objSubNodeList3
+                                
+                                Set objNoInterno = objSubNode3.selectSingleNode("ValorServicos")
+                                ValorNFS = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
+                                
+                                'Valor da Nota
+                                TxtValor.Text = Format(ValorNFS, "standard")
+                                
+                                Set objNoInterno = objSubNode3.selectSingleNode("ValorPis")
+                                ValorPis = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
+                                
+                                Set objNoInterno = objSubNode3.selectSingleNode("ValorInss")
+                                ValorInss = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
+                                
+                                Set objNoInterno = objSubNode3.selectSingleNode("ValorCsll")
+                                ValorCsll = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
+                                
+                                Set objNoInterno = objSubNode3.selectSingleNode("ValorIr")
+                                ValorIr = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
+                                
+                                Set objNoInterno = objSubNode3.selectSingleNode("ValorIss")
+                                ValorIss = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
+                                
+                                Set objNoInterno = objSubNode3.selectSingleNode("ValorCofins")
+                                ValorCofins = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
+                                Set ResForn = New ADODB.Recordset
+                                
+                                'Descontos Impostos
+                                SubQOpenRecordset ResForn, "SELECT DescontosImpostos.desc_cd_desconto, DescontosImpostos.desc_tx_descricao,DescontosImpostos.desc_tx_diarecolhimento,DescontosImpostos.desc_tx_tipobase, DescontosImpostos.desc_tx_fonte, DescontosImpostos.desc_vl_taxa, DescontosImpostos.desc_tx_tipo  FROM DescontosImpostos where descontosimpostos.desc_tx_fonte = 'S'", "Estatico"
+                                If Not (ResForn.BOF And ResForn.EOF) Then
+                                    ResForn.MoveFirst
+                                   Do While Not ResForn.EOF
+                                        
+                                        If ResForn!desc_tx_descricao = "PIS" And ValorPis > 0 Then
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
+                                        ElseIf ResForn!desc_tx_descricao = "ISS CUBATAO" And ValorIss > 0 And IssRetido = "1" Then
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
+                                        ElseIf ResForn!desc_tx_descricao = "IRRF" And ValorIr > 0 Then
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
+                                        ElseIf ResForn!desc_tx_descricao = "INSS" And ValorInss > 0 Then
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
+                                        ElseIf ResForn!desc_tx_descricao = "CONTRIBUIÇÃO SOCIAL" And ValorCsll > 0 Then
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
+                                        ElseIf ResForn!desc_tx_descricao = "COFINS" And ValorCofins > 0 Then
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
+                                        End If
+                                        ResForn.MoveNext
+                                        HabilitaBotoes
+                                   Loop
+                                   ResForn.Close
+                                End If
+                                LblValorLiquido1.Caption = Format$((CDbl(TxtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
+                        
+                            Next objSubNode3
+                            
+                            Set objSubNodeList3 = objSubNode2.selectNodes("//Servico/Valores")
+                                                       
+                    
+                        Next objSubNode2
+
+                        Set objNoInterno = objSubNode1.selectSingleNode("//Servico/Discriminacao")
+                        descricaoItem = IIf(Not objNoInterno Is Nothing, objNoInterno.Text, "")
+                        
+            'Item da Nota
+                         subInsereRegistroVetor Array(1, 1, descricaoItem, TxtValor.Text, (1 * CCur(TxtValor.Text))), Vetor5, GrdItensNota
+                         LblTotalItens = Format(FunSomaItens, "standard")
+
+                        Set objSubNodeList2 = objSubNode1.selectNodes("//Tomador//IdentificacaoTomador//CpfCnpj")
 
                         For Each objSubNode2 In objSubNodeList2
 
