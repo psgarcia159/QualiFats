@@ -4419,15 +4419,15 @@ Function VerificaValores() As Boolean
         If Vetor1(0, 0) <> Empty Or Vetor2(0, 0) <> Empty Then
             SomaDesc = funSomaColuna(Vetor1, 2)
             Somadupl = funSomaColuna(Vetor2, 2)
-            If Format(TxtValor.Text, "standard") <> Format((Somadupl + SomaDesc), "standard") Then
+            If Format(txtValor.Text, "standard") <> Format((Somadupl + SomaDesc), "standard") Then
             
             
-            If CDbl(TxtValor.Text) <> (Somadupl + SomaDesc) Then ' este if estava comentado
+            If CDbl(txtValor.Text) <> (Somadupl + SomaDesc) Then ' este if estava comentado
                 MsgBox "A soma das Parcelas com os Descontos é diferente do valor bruto da Nota!", vbCritical, "ATENÇÃO"
                 TabNotasFiscais.Tab = 1
-                If Format(TxtValor.Text, "standard") > Format((Somadupl + SomaDesc), "standard") Then
+                If Format(txtValor.Text, "standard") > Format((Somadupl + SomaDesc), "standard") Then
                     CmdInsereduplicata_Click
-                    TxtValorDuplicata.Text = (CDbl(TxtValor.Text) - (Somadupl + SomaDesc))
+                    TxtValorDuplicata.Text = (CDbl(txtValor.Text) - (Somadupl + SomaDesc))
                 End If
                 VerificaValores = True
                 Exit Function
@@ -4436,12 +4436,12 @@ Function VerificaValores() As Boolean
     ElseIf XEntrouDupl Then
         If Vetor2(0, 0) <> Empty Then
             Somadupl = funSomaColuna(Vetor2, 2)
-            If Format(TxtValor.Text, "standard") <> Format(Somadupl, "standard") Then
+            If Format(txtValor.Text, "standard") <> Format(Somadupl, "standard") Then
                 MsgBox "A soma das Parcelas é diferente do valor bruto da Nota!", vbCritical, "ATENÇÃO"
                 TabNotasFiscais.Tab = 1
-                If Format(TxtValor.Text, "standard") > Format(Somadupl, "standard") Then
+                If Format(txtValor.Text, "standard") > Format(Somadupl, "standard") Then
                     CmdInsereduplicata_Click
-                    TxtValorDuplicata.Text = Format((CDbl(TxtValor.Text) - Somadupl), "standard")
+                    TxtValorDuplicata.Text = Format((CDbl(txtValor.Text) - Somadupl), "standard")
                 End If
                 VerificaValores = True
                 Exit Function
@@ -4523,8 +4523,8 @@ Sub HabilitaControles()
     PanNotasFiscais.Enabled = True
     CboFornecedor.Enabled = True
     DtpEntrada.Enabled = True
-    DtpEmissao.Enabled = True
-    TxtValor.Enabled = True
+    dtpEmissao.Enabled = True
+    txtValor.Enabled = True
     CboHistorico.Enabled = True
     CmdLimparHistorico.Enabled = True
     LblValorLiquido1.Enabled = True
@@ -4533,15 +4533,15 @@ Sub HabilitaControles()
         TabApropriacao.TabEnabled(1) = True
         MskPcr.Enabled = False
         CboPcr.Enabled = False
-        Mskconta.Enabled = False
-        CboPlanoContas.Enabled = False
+        MskConta.Enabled = False
+        cboPlanoContas.Enabled = False
     Else
         TabApropriacao.TabEnabled(0) = True
         TabApropriacao.TabEnabled(1) = False
         MskPcr.Enabled = True
         CboPcr.Enabled = True
-        Mskconta.Enabled = True
-        CboPlanoContas.Enabled = True
+        MskConta.Enabled = True
+        cboPlanoContas.Enabled = True
     End If
 
     If CboStatus.ListIndex = 0 Then 'Compromissado
@@ -4559,8 +4559,8 @@ Sub DesabilitaRealizado(XLT_DOCUMENTO As String, XLB_TRUEFALSE As Boolean)
         CboFornecedor.Enabled = False
         TxtSerie.Enabled = False
         DtpEntrada.Enabled = False
-        DtpEmissao.Enabled = False
-        TxtValor.Enabled = False
+        dtpEmissao.Enabled = False
+        txtValor.Enabled = False
         CboHistorico.Enabled = False
         CmdLimparHistorico.Enabled = False
         
@@ -4569,15 +4569,15 @@ Sub DesabilitaRealizado(XLT_DOCUMENTO As String, XLB_TRUEFALSE As Boolean)
             TabApropriacao.TabEnabled(1) = True
             MskPcr.Enabled = False
             CboPcr.Enabled = False
-            Mskconta.Enabled = False
-            CboPlanoContas.Enabled = False
+            MskConta.Enabled = False
+            cboPlanoContas.Enabled = False
         Else
             TabApropriacao.TabEnabled(0) = True
             TabApropriacao.TabEnabled(1) = False
             MskPcr.Enabled = True
             CboPcr.Enabled = True
-            Mskconta.Enabled = True
-            CboPlanoContas.Enabled = True
+            MskConta.Enabled = True
+            cboPlanoContas.Enabled = True
         End If
         CmdInsereduplicata.Enabled = False
         CmdAlteraduplicata.Enabled = False
@@ -4665,10 +4665,10 @@ Sub PreencheCampos(XForm As String)
         If Not IsNull(ResNota!nofi_cd_notaGlosaDev) Then
             LblDevolucao.Caption = "Glosa: "
             LblEmissao.Left = 2700
-            DtpEmissao.Left = 3615
+            dtpEmissao.Left = 3615
             LblValor1.Left = 5215
-            TxtValor.Left = 5825
-            TxtValor.Width = 1305
+            txtValor.Left = 5825
+            txtValor.Width = 1305
             LblDevolucao.Left = 6880
             LblDevolucao.Width = 975
             TxtDevolucao.Left = 7870
@@ -4696,11 +4696,11 @@ Sub PreencheCampos(XForm As String)
         End If
 
         DtpEntrada.Value = Format$(ResNota!nofi_dt_entrada, "DD/MM/YY")
-        DtpEmissao.Value = Format$(ResNota!nofi_dt_emissao, "DD/MM/YY")
+        dtpEmissao.Value = Format$(ResNota!nofi_dt_emissao, "DD/MM/YY")
         TxtSerie.Text = FunNulo(ResNota!nofi_tx_serie)
         CboHistorico.Text = FunNulo(ResNota!nofi_tx_historico)
         If Not IsNull(ResNota!nofi_vl_valor) Then
-            TxtValor.Text = Format$(ResNota!nofi_vl_valor, "standard")
+            txtValor.Text = Format$(ResNota!nofi_vl_valor, "standard")
         End If
         PanNumDoc.Caption = "Nº Doc.: " + ResNota!nofi_nr_documento
         TxtDocSubstituido.Text = FunNulo(ResNota!nofi_nr_DocSubstituido)
@@ -4713,9 +4713,9 @@ Sub PreencheCampos(XForm As String)
     
     TxtDevolucao.Text = Format(funSomaColuna(Vetor2, 3), "standard")
     If Vetor1(0, 0) <> Empty Then
-       LblValorLiquido1.Caption = Format$((CDbl(TxtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
+       LblValorLiquido1.Caption = Format$((CDbl(txtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
     Else
-        LblValorLiquido1.Caption = Format$(CDbl(TxtValor.Text) - CDbl(TxtDevolucao), "##,##0.00")
+        LblValorLiquido1.Caption = Format$(CDbl(txtValor.Text) - CDbl(TxtDevolucao), "##,##0.00")
     End If
     If XDistribuido = "N" Then 'É previsto ou não foi realizada distribuição e sim apropriação
         SubQOpenRecordset ResDist, "SELECT Distribuicao.*,PlanoContas.plco_cd_codreduzido, PlanoContas.plco_tx_desccontabil,CentroResultados.cere_cd_estruturado ,CentroResultados.cere_tx_descricao FROM ((Distribuicao LEFT JOIN PlanoContas ON Distribuicao.plco_cd_conta = PlanoContas.plco_cd_conta) LEFT JOIN CentroResultados ON Distribuicao.cere_cd_pcr = CentroResultados.cere_cd_pcr) where nofi_cd_notafiscal =" & Chave, "Estatico"
@@ -4724,8 +4724,8 @@ Sub PreencheCampos(XForm As String)
            MskPcr.Text = ResDist!cere_cd_estruturado
            MskPcr.PromptInclude = True
            CboPcr.BoundText = MskPcr.Text
-           Mskconta.Text = ResDist!plco_cd_CodReduzido
-           CboPlanoContas.BoundText = Mskconta.Text
+           MskConta.Text = ResDist!plco_cd_CodReduzido
+           cboPlanoContas.BoundText = MskConta.Text
            CboIdentificador2.BoundText = FunNulo(ResDist!iden_cd_Projeto)
            OptApropriacao.Value = True
         End If
@@ -4816,17 +4816,17 @@ Function ChecarCamposOrelhaPrincipal() As Boolean
         If FunObrigatorioCBOX(CboStatus, "Status é Obrigatório") Then Exit Function
         If FunObrigatorioCBO(CboFornecedor, "Fornecedor é Obrigatório") Then Exit Function
         If CboStatus.ListIndex <> 0 Then
-            If IsNull(DtpEmissao.Value) Then
+            If IsNull(dtpEmissao.Value) Then
                 MsgBox "Data de Emissão é Obrigatória", vbCritical + vbOKOnly, "ATENÇÃO"
                 Exit Function
             End If
         End If
         If XDistribuido = "N" And OptApropriacao.Value = True Then
             If FunObrigatorioCBO(CboPcr, "Centro Custo é Obrigatório") Then Exit Function
-            If FunObrigatorioMSK(Mskconta, "Conta Contábil é Obrigatória") Then Exit Function
+            If FunObrigatorioMSK(MskConta, "Conta Contábil é Obrigatória") Then Exit Function
         End If
         
-        If FunObrigatorioTXT(TxtValor, "Valor é Obrigatório") Then
+        If FunObrigatorioTXT(txtValor, "Valor é Obrigatório") Then
             Exit Function
         Else
             'MODIFICACAO #1
@@ -4843,11 +4843,11 @@ Function ChecarCamposOrelhaPrincipal() As Boolean
         
     Else
         If FunObrigatorioCBO(CboFornecedor, "Fornecedor é Obrigatório") Then Exit Function
-        If IsNull(DtpEmissao.Value) Then
+        If IsNull(dtpEmissao.Value) Then
             MsgBox "Data de Emissão é Obrigatória", vbCritical + vbOKOnly, "ATENÇÃO"
             Exit Function
         End If
-        If FunObrigatorioTXT(TxtValor, "Valor é Obrigatório") Then Exit Function
+        If FunObrigatorioTXT(txtValor, "Valor é Obrigatório") Then Exit Function
     End If
     ChecarCamposOrelhaPrincipal = False
 End Function
@@ -4907,8 +4907,8 @@ Sub PrepararInsercao()
         CboFornecedor.Text = ""
         TxtSerie.Text = ""
         DtpEntrada.Value = Format$(Now, "dd/mm/yy")
-        DtpEmissao.Value = Format$(Now, "dd/mm/yy")
-        TxtValor.Text = ""
+        dtpEmissao.Value = Format$(Now, "dd/mm/yy")
+        txtValor.Text = ""
         CboHistorico.Text = ""
         LblValorLiquido1.Caption = ""
         
@@ -4917,9 +4917,9 @@ Sub PrepararInsercao()
         MskPcr.Text = ""
         MskPcr.Mask = pPCRmascara
         CboPcr.Text = ""
-        Mskconta.Mask = ""
-        Mskconta.Text = ""
-        CboPlanoContas.Text = ""
+        MskConta.Mask = ""
+        MskConta.Text = ""
+        cboPlanoContas.Text = ""
         CboIdentificador2.Text = ""
         PanNumDoc.Visible = False
    ElseIf TabNotasFiscais.Tab = 2 Then
@@ -5035,7 +5035,7 @@ Private Sub CboFornecedor_Change()
         End If
         
         If Not IsNull(DatFornecedor.Recordset.Fields("CodRedRecDesp")) Then
-            CboPlanoContas.BoundText = DatFornecedor.Recordset.Fields("CodRedRecDesp")
+            cboPlanoContas.BoundText = DatFornecedor.Recordset.Fields("CodRedRecDesp")
         End If
         
        If ((XInserir = "I") Or (XCopiar = "C")) Then
@@ -5105,15 +5105,15 @@ Private Sub CboPcr2_Change()
 End Sub
 
 Private Sub CboPlanoContas_Change()
-    If CboPlanoContas.Text <> "" Then
-        DatConta.Recordset.Bookmark = CboPlanoContas.SelectedItem
+    If cboPlanoContas.Text <> "" Then
+        DatConta.Recordset.Bookmark = cboPlanoContas.SelectedItem
         If DatConta.Recordset.Fields("plco_tx_tipo") <> "A" Then
             MsgBox "Este item do Plano de Contas não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
-            CboPlanoContas.BoundText = Mskconta.Text
-            CboPlanoContas.SetFocus
+            cboPlanoContas.BoundText = MskConta.Text
+            cboPlanoContas.SetFocus
             Exit Sub
         End If
-        Mskconta.Text = CboPlanoContas.BoundText
+        MskConta.Text = cboPlanoContas.BoundText
     End If
 End Sub
 
@@ -5338,13 +5338,13 @@ Private Sub CmdConfirmaDesconto_Click()
     
     If (xcod = CboDescontos.BoundText) Then
         If XDesconto = "I" Then
-           subInsereRegistroVetor Array(CboDescontos.Text, Format(DtpVencDesconto.Value, "dd/mm/yyyy"), TxtValorDesconto.Text, CboDescontos.BoundText, "", CDbl(TxtValorDesconto.Text) / CDbl(TxtValor.Text), TxtObservacaoDesconto.Text), Vetor1, TDBGrid1
+           subInsereRegistroVetor Array(CboDescontos.Text, Format(DtpVencDesconto.Value, "dd/mm/yyyy"), TxtValorDesconto.Text, CboDescontos.BoundText, "", CDbl(TxtValorDesconto.Text) / CDbl(txtValor.Text), TxtObservacaoDesconto.Text), Vetor1, TDBGrid1
         ElseIf XDesconto = "A" Then
             TDBGrid1.Columns("Descrição").Text = CboDescontos.Text
             TDBGrid1.Columns("Vencimento").Text = Format(DtpVencDesconto.Value, "dd/mm/yyyy")
             TDBGrid1.Columns("Valor").Text = TxtValorDesconto.Text
             TDBGrid1.Columns("codigo").Text = CboDescontos.BoundText
-            TDBGrid1.Columns("Percentual").Text = CDbl(TxtValorDesconto.Text) / CDbl(TxtValor.Text)
+            TDBGrid1.Columns("Percentual").Text = CDbl(TxtValorDesconto.Text) / CDbl(txtValor.Text)
             TDBGrid1.Columns("Observação").Text = TxtObservacaoDesconto.Text
             TDBGrid1.Update
         End If
@@ -5361,13 +5361,13 @@ Private Sub CmdConfirmaDesconto_Click()
             End If
         Else
             If XDesconto = "I" Then
-                subInsereRegistroVetor Array(CboDescontos.Text, Format(DtpVencDesconto.Value, "dd/mm/yyyy"), TxtValorDesconto.Text, CboDescontos.BoundText, "", CDbl(TxtValorDesconto.Text) / CDbl(TxtValor.Text), TxtObservacaoDesconto.Text), Vetor1, TDBGrid1
+                subInsereRegistroVetor Array(CboDescontos.Text, Format(DtpVencDesconto.Value, "dd/mm/yyyy"), TxtValorDesconto.Text, CboDescontos.BoundText, "", CDbl(TxtValorDesconto.Text) / CDbl(txtValor.Text), TxtObservacaoDesconto.Text), Vetor1, TDBGrid1
             Else
                 TDBGrid1.Columns("Descrição").Text = CboDescontos.Text
                 TDBGrid1.Columns("Vencimento").Text = Format(DtpVencDesconto.Value, "dd/mm/yyyy")
                 TDBGrid1.Columns("Valor").Text = TxtValorDesconto.Text
                 TDBGrid1.Columns("codigo").Text = CboDescontos.BoundText
-                TDBGrid1.Columns("Percentual").Text = CDbl(TxtValorDesconto.Text) / CDbl(TxtValor.Text)
+                TDBGrid1.Columns("Percentual").Text = CDbl(TxtValorDesconto.Text) / CDbl(txtValor.Text)
                 TDBGrid1.Columns("Observação").Text = TxtObservacaoDesconto.Text
                 TDBGrid1.Update
             End If
@@ -5384,7 +5384,7 @@ Private Sub CmdConfirmaDesconto_Click()
     
     TDBGrid1.Enabled = True
    
-    LblValorLiquido1.Caption = Format$((CDbl(TxtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
+    LblValorLiquido1.Caption = Format$((CDbl(txtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
 
 End Sub
 
@@ -5705,7 +5705,7 @@ On Error GoTo TrataErro
                     
                     'Emissão
                     Set objNoInterno = objNode.selectSingleNode("DataEmissao")
-                    DtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
+                    dtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
                     
                     Set objSubNodeList1 = objNode.selectNodes("//Servico")
                         
@@ -5719,7 +5719,7 @@ On Error GoTo TrataErro
                             ValorNFS = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
                             
                             'Valor da Nota
-                            TxtValor.Text = ValorNFS
+                            txtValor.Text = ValorNFS
                             
                             Set objNoInterno = objSubNode2.selectSingleNode("valorPis")
                             ValorPis = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
@@ -5749,24 +5749,24 @@ On Error GoTo TrataErro
                                    Do While Not ResForn.EOF
                                         
                                         If ResForn!desc_tx_descricao = "PIS" And ValorPis > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "ISS LAURO DE FREITAS" And ValorIss > 0 And IssRetido = "1" Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "IRRF" And ValorIr > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "INSS" And ValorInss > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "CONTRIBUIÇÃO SOCIAL" And ValorCsll > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "COFINS" And ValorCofins > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
                                         End If
                                         ResForn.MoveNext
                                         HabilitaBotoes
                                    Loop
                                    ResForn.Close
                                 End If
-                            LblValorLiquido1.Caption = Format$((CDbl(TxtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
+                            LblValorLiquido1.Caption = Format$((CDbl(txtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
                         
                         Next objSubNode2
                         
@@ -5777,7 +5777,7 @@ On Error GoTo TrataErro
                         descricaoItem = descricaoItem + vbCrLf + vbCrLf + IIf(Not objSubNode2 Is Nothing, objSubNode2.Text, "")
                         
                         'Item da nota
-                        subInsereRegistroVetor Array(1, 1, descricaoItem, TxtValor.Text, (1 * CCur(TxtValor.Text))), Vetor5, GrdItensNota
+                        subInsereRegistroVetor Array(1, 1, descricaoItem, txtValor.Text, (1 * CCur(txtValor.Text))), Vetor5, GrdItensNota
                         LblTotalItens = Format(FunSomaItens, "standard")
                         
                         Next objSubNode1
@@ -5863,7 +5863,7 @@ On Error GoTo TrataErro
                     
                     'Emissão
                     Set objNoInterno = objNode.selectSingleNode("DataEmissao")
-                    DtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
+                    dtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
                     
                     'Competência
                     Set objNoInterno = objNode.selectSingleNode("Competencia")
@@ -5881,7 +5881,7 @@ On Error GoTo TrataErro
                             ValorNFS = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
                             
                             'Valor da Nota
-                            TxtValor.Text = Format(ValorNFS, "standard")
+                            txtValor.Text = Format(ValorNFS, "standard")
                             
                             Set objNoInterno = objSubNode2.selectSingleNode("ValorPis")
                             ValorPis = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
@@ -5911,24 +5911,24 @@ On Error GoTo TrataErro
                                Do While Not ResForn.EOF
                                     
                                     If ResForn!desc_tx_descricao = "PIS" And ValorPis > 0 Then
-                                        subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS), Vetor1, TDBGrid1
+                                        subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS), Vetor1, TDBGrid1
                                     ElseIf ResForn!desc_tx_descricao = "ISS SALVADOR" And ValorIss > 0 And IssRetido = "1" Then
-                                        subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS), Vetor1, TDBGrid1
+                                        subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS), Vetor1, TDBGrid1
                                     ElseIf ResForn!desc_tx_descricao = "IRRF" And ValorIr > 0 Then
-                                        subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS), Vetor1, TDBGrid1
+                                        subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS), Vetor1, TDBGrid1
                                     ElseIf ResForn!desc_tx_descricao = "INSS" And ValorInss > 0 Then
-                                        subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS), Vetor1, TDBGrid1
+                                        subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS), Vetor1, TDBGrid1
                                     ElseIf ResForn!desc_tx_descricao = "CONTRIBUIÇÃO SOCIAL" And ValorCsll > 0 Then
-                                         subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS), Vetor1, TDBGrid1
+                                         subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS), Vetor1, TDBGrid1
                                     ElseIf ResForn!desc_tx_descricao = "COFINS" And ValorCofins > 0 Then
-                                         subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS), Vetor1, TDBGrid1
+                                         subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS), Vetor1, TDBGrid1
                                     End If
                                     ResForn.MoveNext
                                     HabilitaBotoes
                                Loop
                                ResForn.Close
                             End If
-                            LblValorLiquido1.Caption = Format$((CDbl(TxtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
+                            LblValorLiquido1.Caption = Format$((CDbl(txtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
                     
                         Next objSubNode2
                             
@@ -5936,7 +5936,7 @@ On Error GoTo TrataErro
                         descricaoItem = IIf(Not objNoInterno Is Nothing, objNoInterno.Text, "")
                         
                         'Item da nota
-                        subInsereRegistroVetor Array(1, 1, descricaoItem, TxtValor.Text, (1 * CCur(TxtValor.Text))), Vetor5, GrdItensNota
+                        subInsereRegistroVetor Array(1, 1, descricaoItem, txtValor.Text, (1 * CCur(txtValor.Text))), Vetor5, GrdItensNota
                         LblTotalItens = Format(FunSomaItens, "standard")
         
                     Next objSubNode1
@@ -6028,7 +6028,7 @@ On Error GoTo TrataErro
                    
                     'Emissão
                     Set objNoInterno = objNode.selectSingleNode("//DataEmissao")
-                    DtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
+                    dtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
                     
                     'Observação
                     Set objNoInterno = objNode.selectSingleNode("//OutrasInformacoes")
@@ -6057,7 +6057,7 @@ On Error GoTo TrataErro
                                 ValorNFS = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
                                 
                                 'Valor da Nota
-                                TxtValor.Text = Format(ValorNFS, "standard")
+                                txtValor.Text = Format(ValorNFS, "standard")
                                 
                                 Set objNoInterno = objSubNode3.selectSingleNode("ValorPis")
                                 ValorPis = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
@@ -6084,24 +6084,24 @@ On Error GoTo TrataErro
                                    Do While Not ResForn.EOF
                                         
                                         If ResForn!desc_tx_descricao = "PIS" And ValorPis > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "ISS SAQUAREMA" And ValorIss > 0 And IssRetido = "1" Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "IRRF" And ValorIr > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "INSS" And ValorInss > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "CONTRIBUIÇÃO SOCIAL" And ValorCsll > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "COFINS" And ValorCofins > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
                                         End If
                                         ResForn.MoveNext
                                         HabilitaBotoes
                                    Loop
                                    ResForn.Close
                                 End If
-                                LblValorLiquido1.Caption = Format$((CDbl(TxtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
+                                LblValorLiquido1.Caption = Format$((CDbl(txtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
                         
                             Next objSubNode3
                             
@@ -6109,7 +6109,7 @@ On Error GoTo TrataErro
                             descricaoItem = IIf(Not objNoInterno Is Nothing, objNoInterno.Text, "")
             
                             'Item da Nota
-                            subInsereRegistroVetor Array(1, 1, descricaoItem, TxtValor.Text, (1 * CCur(TxtValor.Text))), Vetor5, GrdItensNota
+                            subInsereRegistroVetor Array(1, 1, descricaoItem, txtValor.Text, (1 * CCur(txtValor.Text))), Vetor5, GrdItensNota
                             LblTotalItens = Format(FunSomaItens, "standard")
                     
                         Next objSubNode2
@@ -6201,7 +6201,7 @@ On Error GoTo TrataErro
                     
                     'Emissão
                     Set objNoInterno = objNode.selectSingleNode("ns3:DataEmissao")
-                    DtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
+                    dtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
                     
                     'Competência
                     Set objNoInterno = objNode.selectSingleNode("ns3:Competencia")
@@ -6219,7 +6219,7 @@ On Error GoTo TrataErro
                             ValorNFS = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
                             
                             'Valor da Nota
-                            TxtValor.Text = Format(ValorNFS, "standard")
+                            txtValor.Text = Format(ValorNFS, "standard")
                             
                             Set objNoInterno = objSubNode2.selectSingleNode("ns3:ValorPis")
                             ValorPis = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
@@ -6246,24 +6246,24 @@ On Error GoTo TrataErro
                                    Do While Not ResForn.EOF
                                         
                                         If ResForn!desc_tx_descricao = "PIS" And ValorPis > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "ISS ITABORAI" And ValorIss > 0 And IssRetido = "1" Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "IRRF" And ValorIr > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "INSS" And ValorInss > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "CONTRIBUIÇÃO SOCIAL" And ValorCsll > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "COFINS" And ValorCofins > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
                                         End If
                                         ResForn.MoveNext
                                         HabilitaBotoes
                                    Loop
                                    ResForn.Close
                                 End If
-                            LblValorLiquido1.Caption = Format$((CDbl(TxtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
+                            LblValorLiquido1.Caption = Format$((CDbl(txtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
                     
                         Next objSubNode2
                             
@@ -6271,7 +6271,7 @@ On Error GoTo TrataErro
                         descricaoItem = IIf(Not objNoInterno Is Nothing, objNoInterno.Text, "")
                         
                         'Item da Nota
-                        subInsereRegistroVetor Array(1, 1, descricaoItem, TxtValor.Text, (1 * CCur(TxtValor.Text))), Vetor5, GrdItensNota
+                        subInsereRegistroVetor Array(1, 1, descricaoItem, txtValor.Text, (1 * CCur(txtValor.Text))), Vetor5, GrdItensNota
                         LblTotalItens = Format(FunSomaItens, "standard")
         
                     Next objSubNode1
@@ -6371,7 +6371,7 @@ On Error GoTo TrataErro
                     
                     'Emissão
                     Set objNoInterno = objNode.selectSingleNode("DATA")
-                    DtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
+                    dtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
                     
                     Set objNoInterno = objNode.selectSingleNode("VALORTOTALSERVICOS")
                     ValorNFS = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
@@ -6400,17 +6400,17 @@ On Error GoTo TrataErro
                                    Do While Not ResForn.EOF
                                         
                                         If ResForn!desc_tx_descricao = "PIS" And ValorPis > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "ISS IPOJUCA" And ValorIss > 0 And IssRetido = "1" Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "IRRF" And ValorIr > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "INSS" And ValorInss > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "CONTRIBUIÇÃO SOCIAL" And ValorCsll > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "COFINS" And ValorCofins > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
                                         End If
                                         ResForn.MoveNext
                                         HabilitaBotoes
@@ -6472,13 +6472,13 @@ On Error GoTo TrataErro
                         TxtValorDesconto.Text = IIf(Not objNoInterno Is Nothing, objNoInterno.Text, "")
 
                         Set objNoInterno = objSubNode2.selectSingleNode("VALOR")
-                        TxtValor.Text = IIf(Not objNoInterno Is Nothing, Format$(CDbl(Replace(objNoInterno.Text, ".", ",")), "standard"), "")
+                        txtValor.Text = IIf(Not objNoInterno Is Nothing, Format$(CDbl(Replace(objNoInterno.Text, ".", ",")), "standard"), "")
                         
                         'Item da Nota
-                        subInsereRegistroVetor Array(1, 1, TxtDescricaoItem.Text, TxtValor.Text, (1 * CCur(TxtValor.Text))), Vetor5, GrdItensNota
+                        subInsereRegistroVetor Array(1, 1, TxtDescricaoItem.Text, txtValor.Text, (1 * CCur(txtValor.Text))), Vetor5, GrdItensNota
                         LblTotalItens = Format(FunSomaItens, "standard")
                         
-                        LblValorLiquido1.Caption = Format$((CDbl(TxtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
+                        LblValorLiquido1.Caption = Format$((CDbl(txtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
 
                    Next objSubNode2
                    
@@ -6520,7 +6520,7 @@ On Error GoTo TrataErro
                    
                     'Emissão
                     Set objNoInterno = objNode.selectSingleNode("//DataEmissao")
-                    DtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
+                    dtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
                     
                     'Observação
                     'Set objNoInterno = objNode.selectSingleNode("//OutrasInformacoes")
@@ -6551,7 +6551,7 @@ On Error GoTo TrataErro
                                 ValorNFS = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
                                 
                                 'Valor da Nota
-                                TxtValor.Text = Format(ValorNFS, "standard")
+                                txtValor.Text = Format(ValorNFS, "standard")
                                 
                                 Set objNoInterno = objSubNode3.selectSingleNode("ValorPis")
                                 ValorPis = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
@@ -6580,24 +6580,24 @@ On Error GoTo TrataErro
                                    Do While Not ResForn.EOF
                                         
                                         If ResForn!desc_tx_descricao = "PIS" And ValorPis > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "ISS ANGRA DOS REIS" And ValorIss > 0 And IssRetido = "1" Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "IRRF" And ValorIr > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "INSS" And ValorInss > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "CONTRIBUIÇÃO SOCIAL" And ValorCsll > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "COFINS" And ValorCofins > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
                                         End If
                                         ResForn.MoveNext
                                         HabilitaBotoes
                                    Loop
                                    ResForn.Close
                                 End If
-                                LblValorLiquido1.Caption = Format$((CDbl(TxtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
+                                LblValorLiquido1.Caption = Format$((CDbl(txtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
                         
                             Next objSubNode3
                             
@@ -6605,7 +6605,7 @@ On Error GoTo TrataErro
                             
 
                             'Item da Nota
-                            subInsereRegistroVetor Array(1, 1, descricaoItem, TxtValor.Text, (1 * CCur(TxtValor.Text))), Vetor5, GrdItensNota
+                            subInsereRegistroVetor Array(1, 1, descricaoItem, txtValor.Text, (1 * CCur(txtValor.Text))), Vetor5, GrdItensNota
                             LblTotalItens = Format(FunSomaItens, "standard")
                     
                         Next objSubNode2
@@ -6712,7 +6712,7 @@ On Error GoTo TrataErro
                         'Emissão
                             Set objNoInterno = objSubNode1.selectSingleNode("tsDatEms")
             '                            DtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
-                            DtpEmissao.Value = IIf(Not objNoInterno Is Nothing, objNoInterno.Text, "")
+                            dtpEmissao.Value = IIf(Not objNoInterno Is Nothing, objNoInterno.Text, "")
                             
                         'Observação
                             Set objNoInterno = objSubNode1.selectSingleNode("tsObsNfe")
@@ -6731,7 +6731,7 @@ On Error GoTo TrataErro
                                     ValorNFS = IIf(Not objNoInterno Is Nothing, objNoInterno.Text, "")
                    
                         'Valor da Nota
-                            TxtValor.Text = Format(ValorNFS, "standard")
+                            txtValor.Text = Format(ValorNFS, "standard")
                                         
                         'VALOR PIS
                             Set objNoInterno = objSubNode1.selectSingleNode("tsVlrPIS")
@@ -6764,24 +6764,24 @@ On Error GoTo TrataErro
                                Do While Not ResForn.EOF
                                     
                                     If ResForn!desc_tx_descricao = "PIS" And ValorPis > 0 Then
-                                        subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
+                                        subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
                                     ElseIf ResForn!desc_tx_descricao = "ISS ARAXA" And ValorIss > 0 And IssRetido = "1" Then
-                                        subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
+                                        subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
                                     ElseIf ResForn!desc_tx_descricao = "IRRF" And ValorIr > 0 Then
-                                        subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
+                                        subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
                                     ElseIf ResForn!desc_tx_descricao = "INSS" And ValorInss > 0 Then
-                                        subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
+                                        subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
                                     ElseIf ResForn!desc_tx_descricao = "CONTRIBUIÇÃO SOCIAL" And ValorCsll > 0 Then
-                                         subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
+                                         subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
                                     ElseIf ResForn!desc_tx_descricao = "COFINS" And ValorCofins > 0 Then
-                                         subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
+                                         subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
                                     End If
                                     ResForn.MoveNext
                                     HabilitaBotoes
                                Loop
                                ResForn.Close
                             End If
-                            LblValorLiquido1.Caption = Format$((CDbl(TxtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
+                            LblValorLiquido1.Caption = Format$((CDbl(txtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
                     
                         Set objSubNodeList2 = objSubNode1.selectNodes("//tcInfItens")
                         For Each objSubNode2 In objSubNodeList2
@@ -6955,7 +6955,7 @@ Private Sub ImportaXML(arq As String)
                    
                     'Emissão
                     Set objNoInterno = objNode.selectSingleNode("//DataEmissao")
-                    DtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
+                    dtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
                     
                     'Observação
                     'Set objNoInterno = objNode.selectSingleNode("//OutrasInformacoes")
@@ -6984,7 +6984,7 @@ Private Sub ImportaXML(arq As String)
                                 ValorNFS = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
                                 
                                 'Valor da Nota
-                                TxtValor.Text = Format(ValorNFS, "standard")
+                                txtValor.Text = Format(ValorNFS, "standard")
                                 
                                 Set objNoInterno = objSubNode3.selectSingleNode("ValorPis")
                                 ValorPis = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
@@ -7013,24 +7013,24 @@ Private Sub ImportaXML(arq As String)
                                    Do While Not ResForn.EOF
                                         
                                         If ResForn!desc_tx_descricao = "PIS" And ValorPis > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "ISS FORTALEZA" And ValorIss > 0 And IssRetido = "1" Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "IRRF" And ValorIr > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "INSS" And ValorInss > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "CONTRIBUIÇÃO SOCIAL" And ValorCsll > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "COFINS" And ValorCofins > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
                                         End If
                                         ResForn.MoveNext
                                         HabilitaBotoes
                                    Loop
                                    ResForn.Close
                                 End If
-                                LblValorLiquido1.Caption = Format$((CDbl(TxtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
+                                LblValorLiquido1.Caption = Format$((CDbl(txtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
                         
                             Next objSubNode3
                             
@@ -7043,7 +7043,7 @@ Private Sub ImportaXML(arq As String)
                         descricaoItem = IIf(Not objNoInterno Is Nothing, objNoInterno.Text, "")
                         
             'Item da Nota
-                         subInsereRegistroVetor Array(1, 1, descricaoItem, TxtValor.Text, (1 * CCur(TxtValor.Text))), Vetor5, GrdItensNota
+                         subInsereRegistroVetor Array(1, 1, descricaoItem, txtValor.Text, (1 * CCur(txtValor.Text))), Vetor5, GrdItensNota
                          LblTotalItens = Format(FunSomaItens, "standard")
 
                         Set objSubNodeList2 = objSubNode1.selectNodes("//TomadorServico//IdentificacaoTomador//CpfCnpj")
@@ -7140,7 +7140,7 @@ Private Sub ImportaXML(arq As String)
                                    
                     'Emissão
                     Set objNoInterno = objNode.selectSingleNode("//DataEmissao")
-                    DtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
+                    dtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
                     
                     'Observação
                     'Set objNoInterno = objNode.selectSingleNode("//OutrasInformacoes")
@@ -7169,7 +7169,7 @@ Private Sub ImportaXML(arq As String)
                                 ValorNFS = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
                                 
                                 'Valor da Nota
-                                TxtValor.Text = Format(ValorNFS, "standard")
+                                txtValor.Text = Format(ValorNFS, "standard")
                                 
                                 Set objNoInterno = objSubNode3.selectSingleNode("ValorPis")
                                 ValorPis = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
@@ -7198,24 +7198,24 @@ Private Sub ImportaXML(arq As String)
                                    Do While Not ResForn.EOF
                                         
                                         If ResForn!desc_tx_descricao = "PIS" And ValorPis > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "ISS ICAPUI" And ValorIss > 0 And IssRetido = "1" Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "IRRF" And ValorIr > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "INSS" And ValorInss > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "CONTRIBUIÇÃO SOCIAL" And ValorCsll > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "COFINS" And ValorCofins > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
                                         End If
                                         ResForn.MoveNext
                                         HabilitaBotoes
                                    Loop
                                    ResForn.Close
                                 End If
-                                LblValorLiquido1.Caption = Format$((CDbl(TxtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
+                                LblValorLiquido1.Caption = Format$((CDbl(txtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
                         
                             Next objSubNode3
                             
@@ -7227,7 +7227,7 @@ Private Sub ImportaXML(arq As String)
                         descricaoItem = IIf(Not objNoInterno Is Nothing, objNoInterno.Text, "")
                         
                         'Item da Nota
-                        subInsereRegistroVetor Array(1, 1, descricaoItem, TxtValor.Text, (1 * CCur(TxtValor.Text))), Vetor5, GrdItensNota
+                        subInsereRegistroVetor Array(1, 1, descricaoItem, txtValor.Text, (1 * CCur(txtValor.Text))), Vetor5, GrdItensNota
                         LblTotalItens = Format(FunSomaItens, "standard")
                         
                         Set objSubNodeList2 = objSubNode1.selectNodes("//TomadorServico//IdentificacaoTomador//CpfCnpj")
@@ -7325,7 +7325,7 @@ Private Sub ImportaXML(arq As String)
                    
                     'Emissão
                     Set objNoInterno = objNode.selectSingleNode("//DataEmissao")
-                    DtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
+                    dtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
                     
                     'Observação
                     'Set objNoInterno = objNode.selectSingleNode("//OutrasInformacoes")
@@ -7356,7 +7356,7 @@ Private Sub ImportaXML(arq As String)
                                 ValorNFS = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
                                 
                                 'Valor da Nota
-                                TxtValor.Text = Format(ValorNFS, "standard")
+                                txtValor.Text = Format(ValorNFS, "standard")
                                 
                                 Set objNoInterno = objSubNode3.selectSingleNode("ValorPis")
                                 ValorPis = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
@@ -7385,24 +7385,24 @@ Private Sub ImportaXML(arq As String)
                                    Do While Not ResForn.EOF
                                         
                                         If ResForn!desc_tx_descricao = "PIS" And ValorPis > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "ISS VITORIA" And ValorIss > 0 And IssRetido = "1" Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "IRRF" And ValorIr > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "INSS" And ValorInss > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "CONTRIBUIÇÃO SOCIAL" And ValorCsll > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "COFINS" And ValorCofins > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
                                         End If
                                         ResForn.MoveNext
                                         HabilitaBotoes
                                    Loop
                                    ResForn.Close
                                 End If
-                                LblValorLiquido1.Caption = Format$((CDbl(TxtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
+                                LblValorLiquido1.Caption = Format$((CDbl(txtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
                         
                             Next objSubNode3
                             
@@ -7414,7 +7414,7 @@ Private Sub ImportaXML(arq As String)
                         descricaoItem = IIf(Not objNoInterno Is Nothing, objNoInterno.Text, "")
                         
                         'Item da Nota
-                        subInsereRegistroVetor Array(1, 1, descricaoItem, TxtValor.Text, (1 * CCur(TxtValor.Text))), Vetor5, GrdItensNota
+                        subInsereRegistroVetor Array(1, 1, descricaoItem, txtValor.Text, (1 * CCur(txtValor.Text))), Vetor5, GrdItensNota
                         LblTotalItens = Format(FunSomaItens, "standard")
                             
                         Set objSubNodeList2 = objSubNode1.selectNodes("//Tomador//IdentificacaoTomador//CpfCnpj")
@@ -7510,7 +7510,7 @@ Private Sub ImportaXML(arq As String)
                 For Each objNode In objNodeList
                     'Emissão
                     Set objNoInterno = objNode.selectSingleNode("//DataEmissao")
-                    DtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
+                    dtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
                     
                     'Observação
                     'Set objNoInterno = objNode.selectSingleNode("//OutrasInformacoes")
@@ -7539,7 +7539,7 @@ Private Sub ImportaXML(arq As String)
                                 ValorNFS = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
                                 
                                 'Valor da Nota
-                                TxtValor.Text = Format(ValorNFS, "standard")
+                                txtValor.Text = Format(ValorNFS, "standard")
                                 
                                 Set objNoInterno = objSubNode3.selectSingleNode("ValorPis")
                                 ValorPis = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
@@ -7568,24 +7568,24 @@ Private Sub ImportaXML(arq As String)
                                    Do While Not ResForn.EOF
                                         
                                         If ResForn!desc_tx_descricao = "PIS" And ValorPis > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "ISS PARACURU" And ValorIss > 0 And IssRetido = "1" Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "IRRF" And ValorIr > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "INSS" And ValorInss > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "CONTRIBUIÇÃO SOCIAL" And ValorCsll > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "COFINS" And ValorCofins > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
                                         End If
                                         ResForn.MoveNext
                                         HabilitaBotoes
                                    Loop
                                    ResForn.Close
                                 End If
-                                LblValorLiquido1.Caption = Format$((CDbl(TxtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
+                                LblValorLiquido1.Caption = Format$((CDbl(txtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
                         
                             Next objSubNode3
                             
@@ -7597,7 +7597,7 @@ Private Sub ImportaXML(arq As String)
                         descricaoItem = IIf(Not objNoInterno Is Nothing, objNoInterno.Text, "")
                         
                         'Item da Nota
-                        subInsereRegistroVetor Array(1, 1, descricaoItem, TxtValor.Text, (1 * CCur(TxtValor.Text))), Vetor5, GrdItensNota
+                        subInsereRegistroVetor Array(1, 1, descricaoItem, txtValor.Text, (1 * CCur(txtValor.Text))), Vetor5, GrdItensNota
                         LblTotalItens = Format(FunSomaItens, "standard")
                             
                         Set objSubNodeList2 = objSubNode1.selectNodes("//TomadorServico//IdentificacaoTomador//CpfCnpj")
@@ -7694,7 +7694,7 @@ Private Sub ImportaXML(arq As String)
                    
                     'Emissão
                     Set objNoInterno = objNode.selectSingleNode("//DataEmissao")
-                    DtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
+                    dtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
                     
                     'Observação
                     'Set objNoInterno = objNode.selectSingleNode("//OutrasInformacoes")
@@ -7723,26 +7723,57 @@ Private Sub ImportaXML(arq As String)
                                 ValorNFS = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
                                 
                                 'Valor da Nota
-                                TxtValor.Text = Format(ValorNFS, "standard")
+                                txtValor.Text = Format(ValorNFS, "standard")
                                 
                                 Set objNoInterno = objSubNode3.selectSingleNode("ValorPis")
-                                ValorPis = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
+                                If objNoInterno Is Nothing Then
+                                    ValorPis = 0
+                                Else
+                                    ValorPis = CDbl(Replace(objNoInterno.Text, ".", ","))
+                                End If
+                                'ValorPis = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
                                 
-                                '***** Comentado por Dino em 10-12-2021 para ajustar erro na importação. Mônica do financeiro informou que não tem Valor de INSS para as notas de uberada ******
-                                'Set objNoInterno = objSubNode3.selectSingleNode("ValorInss")
+                                '***** Alterado por Dino em 10-12-2021 para ajustar erro na importação. Troca do IIF para o IF clássico. Mônica do financeiro informou que não tem Valor de INSS para as notas de uberada ******
+                                Set objNoInterno = objSubNode3.selectSingleNode("ValorInss")
+                                If objNoInterno Is Nothing Then
+                                    ValorInss = 0
+                                Else
+                                    ValorInss = CDbl(Replace(objNoInterno.Text, ".", ","))
+                                End If
                                 'ValorInss = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
                                 
                                 Set objNoInterno = objSubNode3.selectSingleNode("ValorCsll")
-                                ValorCsll = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
+                                If objNoInterno Is Nothing Then
+                                    ValorCsll = 0
+                                Else
+                                    ValorCsll = CDbl(Replace(objNoInterno.Text, ".", ","))
+                                End If
+                                'ValorCsll = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
                                 
                                 Set objNoInterno = objSubNode3.selectSingleNode("ValorIr")
-                                ValorIr = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
+                                If objNoInterno Is Nothing Then
+                                    ValorIr = 0
+                                Else
+                                    ValorIr = CDbl(Replace(objNoInterno.Text, ".", ","))
+                                End If
+                                'ValorIr = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
                                 
-'                                Set objNoInterno = objSubNode3.selectSingleNode("ValorIss")
-'                                ValorIss = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
+                                Set objNoInterno = objSubNode3.selectSingleNode("ValorIss")
+                                If objNoInterno Is Nothing Then
+                                    ValorIss = 0
+                                Else
+                                    ValorIss = CDbl(Replace(objNoInterno.Text, ".", ","))
+                                End If
+                                'ValorIss = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
                                 
                                 Set objNoInterno = objSubNode3.selectSingleNode("ValorCofins")
-                                ValorCofins = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
+                                If objNoInterno Is Nothing Then
+                                    ValorCofins = 0
+                                Else
+                                    ValorCofins = CDbl(Replace(objNoInterno.Text, ".", ","))
+                                End If
+                                'ValorCofins = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
+                                
                                 Set ResForn = New ADODB.Recordset
                                 
                                 'Descontos Impostos
@@ -7752,24 +7783,24 @@ Private Sub ImportaXML(arq As String)
                                    Do While Not ResForn.EOF
                                         
                                         If ResForn!desc_tx_descricao = "PIS" And ValorPis > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "ISS UBERABA" And ValorIss > 0 And IssRetido = "1" Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "IRRF" And ValorIr > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "INSS" And ValorInss > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "CONTRIBUIÇÃO SOCIAL" And ValorCsll > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "COFINS" And ValorCofins > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
                                         End If
                                         ResForn.MoveNext
                                         HabilitaBotoes
                                    Loop
                                    ResForn.Close
                                 End If
-                                LblValorLiquido1.Caption = Format$((CDbl(TxtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
+                                LblValorLiquido1.Caption = Format$((CDbl(txtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
                         
                             Next objSubNode3
                             
@@ -7782,7 +7813,7 @@ Private Sub ImportaXML(arq As String)
                         descricaoItem = IIf(Not objNoInterno Is Nothing, objNoInterno.Text, "")
                         
             'Item da Nota
-                         subInsereRegistroVetor Array(1, 1, descricaoItem, TxtValor.Text, (1 * CCur(TxtValor.Text))), Vetor5, GrdItensNota
+                         subInsereRegistroVetor Array(1, 1, descricaoItem, txtValor.Text, (1 * CCur(txtValor.Text))), Vetor5, GrdItensNota
                          LblTotalItens = Format(FunSomaItens, "standard")
 
                         Set objSubNodeList2 = objSubNode1.selectNodes("//TomadorServico//IdentificacaoTomador//CpfCnpj")
@@ -7879,7 +7910,7 @@ Private Sub ImportaXML(arq As String)
                    
                     'Emissão
                     Set objNoInterno = objNode.selectSingleNode("//DataEmissao")
-                    DtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
+                    dtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
                     
                     'Observação
                     'Set objNoInterno = objNode.selectSingleNode("//OutrasInformacoes")
@@ -7910,7 +7941,7 @@ Private Sub ImportaXML(arq As String)
                                 ValorNFS = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
                                 
                                 'Valor da Nota
-                                TxtValor.Text = Format(ValorNFS, "standard")
+                                txtValor.Text = Format(ValorNFS, "standard")
                                 
                                 Set objNoInterno = objSubNode3.selectSingleNode("ValorPis")
                                 ValorPis = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
@@ -7938,24 +7969,24 @@ Private Sub ImportaXML(arq As String)
                                    Do While Not ResForn.EOF
                                         
                                         If ResForn!desc_tx_descricao = "PIS" And ValorPis > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "ISS CUBATAO" And ValorIss > 0 And IssRetido = "1" Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "IRRF" And ValorIr > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "INSS" And ValorInss > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "CONTRIBUIÇÃO SOCIAL" And ValorCsll > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "COFINS" And ValorCofins > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
                                         End If
                                         ResForn.MoveNext
                                         HabilitaBotoes
                                    Loop
                                    ResForn.Close
                                 End If
-                                LblValorLiquido1.Caption = Format$((CDbl(TxtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
+                                LblValorLiquido1.Caption = Format$((CDbl(txtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
                         
                             Next objSubNode3
                             
@@ -7968,7 +7999,7 @@ Private Sub ImportaXML(arq As String)
                         descricaoItem = IIf(Not objNoInterno Is Nothing, objNoInterno.Text, "")
                         
             'Item da Nota
-                         subInsereRegistroVetor Array(1, 1, descricaoItem, TxtValor.Text, (1 * CCur(TxtValor.Text))), Vetor5, GrdItensNota
+                         subInsereRegistroVetor Array(1, 1, descricaoItem, txtValor.Text, (1 * CCur(txtValor.Text))), Vetor5, GrdItensNota
                          LblTotalItens = Format(FunSomaItens, "standard")
 
                         Set objSubNodeList2 = objSubNode1.selectNodes("//Tomador//IdentificacaoTomador//CpfCnpj")
@@ -8065,7 +8096,7 @@ Private Sub ImportaXML(arq As String)
                    
                     'Emissão
                     Set objNoInterno = objNode.selectSingleNode("//DataEmissao")
-                    DtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
+                    dtpEmissao.Value = IIf(Not objNoInterno Is Nothing, Format$(CDate(Mid(objNoInterno.Text, 1, 10)), "DD/MM/YY"), Format$(Now, "DD/MM/YY"))
                     
                     'Observação
                     'Set objNoInterno = objNode.selectSingleNode("//OutrasInformacoes")
@@ -8094,7 +8125,7 @@ Private Sub ImportaXML(arq As String)
                                 ValorNFS = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
                                 
                                 'Valor da Nota
-                                TxtValor.Text = Format(ValorNFS, "standard")
+                                txtValor.Text = Format(ValorNFS, "standard")
                                 
                                 Set objNoInterno = objSubNode3.selectSingleNode("ValorPis")
                                 ValorPis = IIf(Not objNoInterno Is Nothing, CDbl(Replace(objNoInterno.Text, ".", ",")), 0)
@@ -8122,24 +8153,24 @@ Private Sub ImportaXML(arq As String)
                                    Do While Not ResForn.EOF
                                         
                                         If ResForn!desc_tx_descricao = "PIS" And ValorPis > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorPis, ResForn!desc_cd_desconto, "", ValorPis / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "ISS MOSSORO" And ValorIss > 0 And IssRetido = "1" Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIss, ResForn!desc_cd_desconto, "", ValorIss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "IRRF" And ValorIr > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorIr, ResForn!desc_cd_desconto, "", ValorIr / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "INSS" And ValorInss > 0 Then
-                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
+                                            subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorInss, ResForn!desc_cd_desconto, "", ValorInss / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "CONTRIBUIÇÃO SOCIAL" And ValorCsll > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCsll, ResForn!desc_cd_desconto, "", ValorCsll / ValorNFS, ""), Vetor1, TDBGrid1
                                         ElseIf ResForn!desc_tx_descricao = "COFINS" And ValorCofins > 0 Then
-                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(DtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
+                                             subInsereRegistroVetor Array(ResForn!desc_tx_descricao, Format$(dtpEmissao.Value, "DD/MM/YY"), ValorCofins, ResForn!desc_cd_desconto, "", ValorCofins / ValorNFS, ""), Vetor1, TDBGrid1
                                         End If
                                         ResForn.MoveNext
                                         HabilitaBotoes
                                    Loop
                                    ResForn.Close
                                 End If
-                                LblValorLiquido1.Caption = Format$((CDbl(TxtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
+                                LblValorLiquido1.Caption = Format$((CDbl(txtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
                         
                             Next objSubNode3
                             
@@ -8152,7 +8183,7 @@ Private Sub ImportaXML(arq As String)
                         descricaoItem = IIf(Not objNoInterno Is Nothing, objNoInterno.Text, "")
                         
             'Item da Nota
-                         subInsereRegistroVetor Array(1, 1, descricaoItem, TxtValor.Text, (1 * CCur(TxtValor.Text))), Vetor5, GrdItensNota
+                         subInsereRegistroVetor Array(1, 1, descricaoItem, txtValor.Text, (1 * CCur(txtValor.Text))), Vetor5, GrdItensNota
                          LblTotalItens = Format(FunSomaItens, "standard")
 
                         Set objSubNodeList2 = objSubNode1.selectNodes("//s01:TomadorServico//IdentificacaoTomador//CpfCnpj")
@@ -8264,7 +8295,7 @@ Private Sub CmdConfItem_Click()
 '    End If
     
     If XLT_ITENS = "A" Then
-        If CCur(TxtValor.Text) < (XLF_TOTALITENS - CCur(GrdItensNota.Columns("Valor Total")) + CInt(TxtQtdItem.Text) * CDbl(TxtValorItem.Text)) Then
+        If CCur(txtValor.Text) < (XLF_TOTALITENS - CCur(GrdItensNota.Columns("Valor Total")) + CInt(TxtQtdItem.Text) * CDbl(TxtValorItem.Text)) Then
             MsgBox "A soma dos itens excedeu o valor total da Nota Fiscal!", vbCritical, "ATENÇÃO"
             TxtValorItem.SetFocus
             Exit Sub
@@ -8281,7 +8312,7 @@ Private Sub CmdConfItem_Click()
             XLI_CODITEM = Vetor5.UpperBound(1) + 1
         End If
         XLF_TOTALITENS = XLF_TOTALITENS + (CCur(TxtValorItem.Text) * CCur(TxtQtdItem.Text))
-        If CCur(TxtValor.Text) < XLF_TOTALITENS Then
+        If CCur(txtValor.Text) < XLF_TOTALITENS Then
             MsgBox "A soma dos itens excedeu o valor total da Nota Fiscal!", vbCritical, "ATENÇÃO"
             TxtValorItem.SetFocus
             Exit Sub
@@ -8385,10 +8416,10 @@ Private Sub CmdExcluiDesconto_Click()
            subRemoveRegistroVetor Vetor1, TDBGrid1
            If Vetor1(0, 0) <> Empty Then
              HabilitaBotoes
-             LblValorLiquido1.Caption = (TxtValor.Text - (funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)))
+             LblValorLiquido1.Caption = (txtValor.Text - (funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)))
            Else
              CmdInsereDesconto.Enabled = True
-             LblValorLiquido1.Caption = (TxtValor.Text - CDbl(TxtDevolucao.Text))
+             LblValorLiquido1.Caption = (txtValor.Text - CDbl(TxtDevolucao.Text))
            End If
            TDBGrid1.Enabled = True
         Else
@@ -8458,7 +8489,7 @@ Else
     XLF_TOTAL = XLF_TOTAL + Vetor5(XLI_CONT, 4)
   Next
   
-  If Format(XLF_TOTAL, "standard") <> Format(TxtValor.Text, "standard") Then
+  If Format(XLF_TOTAL, "standard") <> Format(txtValor.Text, "standard") Then
     MsgBox "O total dos itens é diferente do total da nota!", vbCritical, "ATENÇÃO"
     FunVerificaItens = False
   End If
@@ -8668,11 +8699,11 @@ Private Sub CmdGravar_Click()
         Exit Sub
     End If
         
-    If XDistribuido = "N" And (MskPcr.Text = "" And Mskconta.Text = "") Then
+    If XDistribuido = "N" And (MskPcr.Text = "" And MskConta.Text = "") Then
         MsgBox "É necessário realizar Distribuição", vbCritical, "ATENÇÃO"
         Exit Sub
     ElseIf OptDistribuicao.Value = True Then
-        If TxtValor.Text <> funSomaColuna(Vetor3, 4) Then
+        If txtValor.Text <> funSomaColuna(Vetor3, 4) Then
             MsgBox "A soma das distribuições é diferente do valor bruto da Nota!", vbCritical, "ATENÇÃO"
             Exit Sub
         End If
@@ -8766,7 +8797,7 @@ Private Sub CmdGravar_Click()
         Exit Sub
     End If
   
-    ResFormulario!nofi_dt_emissao = Format$(DtpEmissao.Value, "DD/MM/YY")
+    ResFormulario!nofi_dt_emissao = Format$(dtpEmissao.Value, "DD/MM/YY")
     ResFormulario!nofi_tx_tipomov = Xtipomov
     ResFormulario!nofi_tx_status = XStatus
     ResFormulario!focl_cd_forncli = CboFornecedor.BoundText
@@ -8774,7 +8805,7 @@ Private Sub CmdGravar_Click()
     ResFormulario!tido_cd_TipoDoc = XFL_TIPODOC
     ResFormulario!nofi_dt_entrada = DtpEntrada.Value
     ResFormulario!nofi_tx_historico = FunNulo(CboHistorico.Text)
-    ResFormulario!nofi_vl_valor = FunNuloVal(TxtValor.Text)
+    ResFormulario!nofi_vl_valor = FunNuloVal(txtValor.Text)
     ResFormulario!nofi_tx_distribuir = XDistribuido
     ResFormulario!nofi_nr_fatura = xNumFat
     ResFormulario!nofi_tx_tipofatura = XTipoFatura
@@ -8799,13 +8830,13 @@ Private Sub CmdGravar_Click()
         XFM_MATRIZNOTAFISCAL(0, 1) = XNumDoc
         XFM_MATRIZNOTAFISCAL(1, 1) = xNumFat
         
-        XFM_MATRIZNOTAFISCAL(2, 1) = Format$(FunNuloVal(TxtValor.Text), "##,##0.00")
+        XFM_MATRIZNOTAFISCAL(2, 1) = Format$(FunNuloVal(txtValor.Text), "##,##0.00")
         XFM_MATRIZNOTAFISCAL(3, 1) = TxtSerie.Text
         XFM_MATRIZNOTAFISCAL(4, 1) = CboStatus.Text
         XFM_MATRIZNOTAFISCAL(5, 1) = CboFornecedor.Text
         XFM_MATRIZNOTAFISCAL(6, 1) = "NFFS"
         XFM_MATRIZNOTAFISCAL(7, 1) = Format$(DtpEntrada.Value, "DD/MM/YY")
-        XFM_MATRIZNOTAFISCAL(8, 1) = Format$(DtpEmissao.Value, "DD/MM/YY")
+        XFM_MATRIZNOTAFISCAL(8, 1) = Format$(dtpEmissao.Value, "DD/MM/YY")
         XFM_MATRIZNOTAFISCAL(9, 1) = FunNulo(CboHistorico.Text)
         
         If EntSaida = "S" Then XFT_LOG = funCriaDescricaoLog(XFM_MATRIZNOTAFISCAL, CADASTRAR, NOTAFISCAL_PAGAR)
@@ -8817,13 +8848,13 @@ Private Sub CmdGravar_Click()
         
         'Novos dados da nota:
         XFM_MATRIZNOTAFISCAL(0, 2) = Format(XNumDoc, "0000000000")
-        XFM_MATRIZNOTAFISCAL(2, 2) = Format$(FunNuloVal(TxtValor.Text), "##,##0.00")
+        XFM_MATRIZNOTAFISCAL(2, 2) = Format$(FunNuloVal(txtValor.Text), "##,##0.00")
         XFM_MATRIZNOTAFISCAL(3, 2) = TxtSerie.Text
         XFM_MATRIZNOTAFISCAL(4, 2) = CboStatus.Text
         XFM_MATRIZNOTAFISCAL(5, 2) = CboFornecedor.Text
         XFM_MATRIZNOTAFISCAL(6, 2) = "NFFS"
         XFM_MATRIZNOTAFISCAL(7, 2) = Format$(DtpEntrada.Value, "DD/MM/YY")
-        XFM_MATRIZNOTAFISCAL(8, 2) = Format$(DtpEmissao.Value, "DD/MM/YY")
+        XFM_MATRIZNOTAFISCAL(8, 2) = Format$(dtpEmissao.Value, "DD/MM/YY")
         XFM_MATRIZNOTAFISCAL(9, 2) = FunNulo(CboHistorico.Text)
                
         If EntSaida = "S" Then XFT_LOG = funCriaDescricaoLog(XFM_MATRIZNOTAFISCAL, ALTERAR, NOTAFISCAL_PAGAR)
@@ -8927,7 +8958,7 @@ Private Sub CmdGravar_Click()
         If XInserir = "A" Then
             Conexao.Execute "DELETE from Distribuicao WHERE nofi_cd_notafiscal = " & Chave
         End If
-        Sql = "INSERT INTO Distribuicao(cere_cd_pcr,plco_cd_conta,dist_vl_valor,dist_vl_GlosaDevolucao,nofi_cd_notafiscal, iden_cd_Projeto) VALUES ('" & DatPcr.Recordset.Fields("cere_cd_pcr") & "','" & DatConta.Recordset.Fields("plco_cd_conta") & "'," & FunNuloVal(FunTrataFloat((IIf(CDbl(TxtValor.Text) - CDbl(TxtDevolucao.Text) > 0, CDbl(TxtValor.Text) - CDbl(TxtDevolucao.Text), XLD_TOTALDUPLICATAS)))) & "," & FunNuloVal(FunTrataFloat(TxtDevolucao.Text)) & "," & Chave & ", " & FunNuloBancoVal(CboIdentificador2.BoundText) & ")"
+        Sql = "INSERT INTO Distribuicao(cere_cd_pcr,plco_cd_conta,dist_vl_valor,dist_vl_GlosaDevolucao,nofi_cd_notafiscal, iden_cd_Projeto) VALUES ('" & DatPcr.Recordset.Fields("cere_cd_pcr") & "','" & DatConta.Recordset.Fields("plco_cd_conta") & "'," & FunNuloVal(FunTrataFloat((IIf(CDbl(txtValor.Text) - CDbl(TxtDevolucao.Text) > 0, CDbl(txtValor.Text) - CDbl(TxtDevolucao.Text), XLD_TOTALDUPLICATAS)))) & "," & FunNuloVal(FunTrataFloat(TxtDevolucao.Text)) & "," & Chave & ", " & FunNuloBancoVal(CboIdentificador2.BoundText) & ")"
         Conexao.Execute Sql
     End If
     'Conexao.CommitTrans
@@ -9097,12 +9128,12 @@ Private Sub CmdGravar_Click()
     '*          INICIO BLOCO
     '***************************************************************************************
     If XInserir = "A" Then
-        If CmdNovo.Enabled = False Then
+        If cmdNovo.Enabled = False Then
             Call CmdDesistir_Click
         End If
     Else
         XInserir = "A"
-        CmdNovo.Enabled = True
+        cmdNovo.Enabled = True
         
         If Not EntrouDesc Then
             Sql = "SELECT DescontosNF.*,DescontosImpostos.desc_tx_descricao, (DescontosNF.deen_vl_valor / NotasFiscais.nofi_vl_valor) ValorPercentual FROM DescontosNF LEFT JOIN DescontosImpostos ON DescontosNF.desc_cd_desconto = DescontosImpostos.desc_cd_desconto INNER JOIN NotasFiscais ON NotasFiscais.nofi_nr_fatura = DescontosNF.deen_nr_fatura WHERE DescontosNF.deen_nr_fatura = " & NFatura
@@ -9188,8 +9219,8 @@ Sub subEnviarEmail()
 
   XLT_MENSAGEM = "Emissão da Nota Fiscal nº " & XNumDoc & vbCrLf & _
                  "Cliente: " & CboFornecedor.Text & vbCrLf & _
-                 "Emissão: " & DtpEmissao.Value & vbCrLf & _
-                 "Valor: R$ " & Format$(TxtValor.Text, "##,##0.00") & vbCrLf & _
+                 "Emissão: " & dtpEmissao.Value & vbCrLf & _
+                 "Valor: R$ " & Format$(txtValor.Text, "##,##0.00") & vbCrLf & _
                  "Contrato: " & CboContrato.Text & vbCrLf
   If Not DatContrato.Recordset.EOF Then
     XLT_MENSAGEM = XLT_MENSAGEM & "Gestor: " & FunNulo(DatContrato.Recordset("func_tx_Nome").Value) & vbCrLf & vbCrLf
@@ -9214,7 +9245,7 @@ Sub subEnviarEmail()
     
            Cr = Mid(DatPcr.Recordset("cere_cd_Estruturado").Value & " - " & DatPcr.Recordset("cere_tx_Descricao").Value, 1, 28)
            Conta = Mid(DatConta.Recordset("plco_cd_Estruturado").Value & " - " & DatConta.Recordset("plco_tx_DescContabil").Value, 1, 39)
-           Valor = Format$(Format$(TxtValor.Text, "##,##0.00"), "@@@@@@@@@@@@@@@@@@@")
+           Valor = Format$(Format$(txtValor.Text, "##,##0.00"), "@@@@@@@@@@@@@@@@@@@")
            percentual = Format$(Format$(100, "##,##0.00"), "@@@@@@@@@@@@@@@@@@@")
            identificador = CboIdentificador2.Text
     
@@ -9316,11 +9347,11 @@ Sub subEnviarEmailRelatorio() '(XLT_STATUS As String)
    
   Set XGO_RSCABECALHO = Conexao.Execute("SELECT * FROM Empresas")
   
-  XGT_SQL = "EXEC sp_controlefaturamento @empresa = " & CStr(PCodEmpresa) & ", @mes = '" & Format("01/" & Format$(DtpEmissao.Value, "MM/YYYY"), "MM/DD/YYYY") & "'"
+  XGT_SQL = "EXEC sp_controlefaturamento @empresa = " & CStr(PCodEmpresa) & ", @mes = '" & Format("01/" & Format$(dtpEmissao.Value, "MM/YYYY"), "MM/DD/YYYY") & "'"
                
   Set XGO_RSRELATORIO = ConexaoRelatorio.Execute(XGT_SQL)
   
-  XLT_ARQUIVO = App.Path & "\Relatorios\ControleFaturamento_" & Format(DtpEmissao.Value, "dd.MM.yyyy") & ".pdf"
+  XLT_ARQUIVO = App.Path & "\Relatorios\ControleFaturamento_" & Format(dtpEmissao.Value, "dd.MM.yyyy") & ".pdf"
   
   Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(App.Path + "\Relatorios\RelControleFaturamento.rpt")
   
@@ -9330,10 +9361,10 @@ Sub subEnviarEmailRelatorio() '(XLT_STATUS As String)
     .GetItemByName("CodEmpresa").Text = PCodEmpresa
     .GetItemByName("FiltroStatus").Text = Chr(34) & "Status: Compromissado e Realizado" & Chr(34)
     .GetItemByName("FiltroIdentificador").Text = Chr(34) + "Identificador: Geral" + Chr(34)
-    .GetItemByName("FiltroPeriodo").Text = Chr(34) & "Emissão: " & Format$(DtpEmissao.Value, "MM/yyyy") & Chr(34)
+    .GetItemByName("FiltroPeriodo").Text = Chr(34) & "Emissão: " & Format$(dtpEmissao.Value, "MM/yyyy") & Chr(34)
     .GetItemByName("FiltroCR").Text = Chr(34) + "Centro de Resultado: Geral" & Chr(34)
     .GetItemByName("FiltroFilial").Text = Chr(34) & "Filial: Geral" & Chr(34)
-    .GetItemByName("data_email").Text = Chr(34) & Format$(DtpEmissao.Value, "dd/MM/yyyy") & Chr(34)
+    .GetItemByName("data_email").Text = Chr(34) & Format$(dtpEmissao.Value, "dd/MM/yyyy") & Chr(34)
   End With
   
   SubAlterarDataSource_Subrelatorios XGR_RELATORIO, XGO_RSCABECALHO, "Empresas"
@@ -9350,12 +9381,12 @@ Sub subEnviarEmailRelatorio() '(XLT_STATUS As String)
   Set XGR_RELATORIO = Nothing
   Set XGR_APLICACAO = Nothing
   
-  XLT_MENSAGEM = "Segue Relatório Controle Faturamento do seguinte mês: " & Format(DtpEmissao.Value, "MM/yyyy") & ""
+  XLT_MENSAGEM = "Segue Relatório Controle Faturamento do seguinte mês: " & Format(dtpEmissao.Value, "MM/yyyy") & ""
 
   With FrmEnviarEmail
     .Porta = XLT_PORTA
     .Servidor = XLT_SERVIDOR
-    .Assunto = "RELATÓRIO CONTROLE FATURAMENTO " & Format$(DtpEmissao.Value, "dd/MM/yyyy")
+    .Assunto = "RELATÓRIO CONTROLE FATURAMENTO " & Format$(dtpEmissao.Value, "dd/MM/yyyy")
     .Mensagem = XLT_MENSAGEM
     .Remetente = XLT_REMETENTE
     .Destinatario = XLT_EMAIL
@@ -9440,14 +9471,14 @@ Function ConsistenciaDatas() As Boolean
 '                Exit Function
 '            End If
     ElseIf TabNotasFiscais.Tab = 2 Then
-       If DateDiff("d", DtpEmissao.Value, DtpVencDesconto.Value) < 0 Then
+       If DateDiff("d", dtpEmissao.Value, DtpVencDesconto.Value) < 0 Then
             MsgBox "A data de vencimento é anterior a data de emissão !", vbCritical, "ATENÇÃO"
             DtpVencDesconto.SetFocus
             Exit Function
        End If
     ElseIf TabNotasFiscais.Tab = 1 Then
        If Not IsNull(DtpVencimento.Value) Then
-            If DateDiff("d", DtpEmissao.Value, DtpVencimento.Value) < 0 Then
+            If DateDiff("d", dtpEmissao.Value, DtpVencimento.Value) < 0 Then
                 MsgBox "A data de vencimento é anterior a data de emissão !", vbCritical, "ATENÇÃO"
                 If DtpVencimento.Enabled = True Then DtpVencimento.SetFocus
                 Exit Function
@@ -9455,7 +9486,7 @@ Function ConsistenciaDatas() As Boolean
        End If
        If CboStatus.ListIndex = 2 Then
        If Not IsNull(DtpPagamento.Value) Then
-            If DateDiff("d", DtpEmissao.Value, DtpPagamento.Value) < 0 Then
+            If DateDiff("d", dtpEmissao.Value, DtpPagamento.Value) < 0 Then
                 MsgBox "A data de pagamento é anterior a data de emissão !", vbCritical, "ATENÇÃO"
                 DtpPagamento.SetFocus
                 Exit Function
@@ -9539,7 +9570,7 @@ Private Sub CmdInsItem_Click()
     XLT_ITENS = "I"
     
     If Vetor5(0, 0) <> Empty Then
-        If funSomaColuna(Vetor5, 4) = Format(TxtValor.Text, "standard") Then
+        If funSomaColuna(Vetor5, 4) = Format(txtValor.Text, "standard") Then
             MsgBox "Os itens já atingiram o valor total da Nota Fiscal", vbCritical, "ATENÇÃO"
             Exit Sub
         End If
@@ -9593,8 +9624,8 @@ Private Sub cmdNovo_Click()
     XFT_INSPARCMULTIPLA = "I"
     CboFornecedor.Enabled = False
     DtpEntrada.Enabled = False
-    DtpEmissao.Enabled = False
-    TxtValor.Enabled = False
+    dtpEmissao.Enabled = False
+    txtValor.Enabled = False
     CboHistorico.Enabled = False
     CmdLimparHistorico.Enabled = False
     LblValorLiquido1.Enabled = False
@@ -9607,7 +9638,7 @@ Private Sub cmdNovo_Click()
     EntrouDupl = False
     EntrouDist = False
 
-    CmdNovo.Enabled = False
+    cmdNovo.Enabled = False
     
     Vetor5.Clear
     Vetor5.ReDim 0, 0, 0, 0
@@ -10236,13 +10267,13 @@ Private Sub Form_Load()
     
     'Dados originais da nota
     XFM_MATRIZNOTAFISCAL(0, 1) = PanNumDoc.Caption
-    XFM_MATRIZNOTAFISCAL(2, 1) = Format$(FunNuloVal(TxtValor.Text), "##,##0.00")
+    XFM_MATRIZNOTAFISCAL(2, 1) = Format$(FunNuloVal(txtValor.Text), "##,##0.00")
     XFM_MATRIZNOTAFISCAL(3, 1) = TxtSerie.Text
     XFM_MATRIZNOTAFISCAL(4, 1) = CboStatus.Text
     XFM_MATRIZNOTAFISCAL(5, 1) = CboFornecedor.Text
     XFM_MATRIZNOTAFISCAL(6, 1) = "NFFS"
     XFM_MATRIZNOTAFISCAL(7, 1) = Format$(DtpEntrada.Value, "DD/MM/YY")
-    XFM_MATRIZNOTAFISCAL(8, 1) = Format$(DtpEmissao.Value, "DD/MM/YY")
+    XFM_MATRIZNOTAFISCAL(8, 1) = Format$(dtpEmissao.Value, "DD/MM/YY")
     XFM_MATRIZNOTAFISCAL(9, 1) = FunNulo(CboHistorico.Text)
     
     
@@ -10264,7 +10295,7 @@ Private Sub Form_Load()
     'Dados originais do pagamento
 '    XFM_MATRIZPAGAMENTO(0, 1) = MskNumdocumento.Text
     XFM_MATRIZPAGAMENTO(1, 1) = "U"
-    XFM_MATRIZPAGAMENTO(2, 1) = Format$(FunNuloVal(TxtValor.Text), "##,##0.00")
+    XFM_MATRIZPAGAMENTO(2, 1) = Format$(FunNuloVal(txtValor.Text), "##,##0.00")
     XFM_MATRIZPAGAMENTO(3, 1) = CboStatus.Text
     XFM_MATRIZPAGAMENTO(4, 1) = ""
     XFM_MATRIZPAGAMENTO(5, 1) = ""
@@ -10287,9 +10318,9 @@ Private Sub Form_Load()
     'Dados originais da apropriação
     XFM_MATRIZAPROPRIACAO(0, 1) = PanNumDoc.Caption
     XFM_MATRIZAPROPRIACAO(1, 1) = CboPcr.Text
-    XFM_MATRIZAPROPRIACAO(2, 1) = CboPlanoContas.Text
+    XFM_MATRIZAPROPRIACAO(2, 1) = cboPlanoContas.Text
     XFM_MATRIZAPROPRIACAO(3, 1) = "100%"
-    XFM_MATRIZAPROPRIACAO(4, 1) = Format$(FunNuloVal(TxtValor.Text), "##,##0.00")
+    XFM_MATRIZAPROPRIACAO(4, 1) = Format$(FunNuloVal(txtValor.Text), "##,##0.00")
     XFM_MATRIZAPROPRIACAO(5, 1) = CboIdentificador2.Text
     
     '*****************************FIM LOG - PARTE 1********************************
@@ -10319,17 +10350,17 @@ Private Sub Form_Unload(Cancel As Integer)
 End Sub
 
 Private Sub MskConta_GotFocus()
-    Call subSelecionaMSK(Mskconta)
+    Call subSelecionaMSK(MskConta)
 End Sub
 Private Sub MskConta_LostFocus()
-    If Mskconta.Text <> "" Then
+    If MskConta.Text <> "" Then
         If Mid(XGT_MSKCODREDUZIDO, 1, 1) = "0" Then
-            Mskconta.Text = Format(Mskconta.Text, XGT_MSKCODREDUZIDO)
+            MskConta.Text = Format(MskConta.Text, XGT_MSKCODREDUZIDO)
         End If
-        CboPlanoContas.BoundText = Mskconta.Text
-        If CboPlanoContas.Text = "" Then
+        cboPlanoContas.BoundText = MskConta.Text
+        If cboPlanoContas.Text = "" Then
             MsgBox "Não existe item do Plano de Contas com este código reduzido.", vbCritical + vbOKOnly, "ATENÇÃO"
-            Mskconta.SetFocus
+            MskConta.SetFocus
         End If
     
     End If
@@ -10421,13 +10452,13 @@ Private Sub CmdLimparIdentif2_Click()
 End Sub
 
 Private Sub OptApropriacao_Click()
-    Mskconta.Text = ""
-    CboPlanoContas.Text = ""
+    MskConta.Text = ""
+    cboPlanoContas.Text = ""
     CboPcr.Text = ""
     MskPcr.Enabled = True
     CboPcr.Enabled = True
-    Mskconta.Enabled = True
-    CboPlanoContas.Enabled = True
+    MskConta.Enabled = True
+    cboPlanoContas.Enabled = True
     TabApropriacao.TabEnabled(0) = True
     TabApropriacao.TabEnabled(1) = False
     TabApropriacao.Tab = 0
@@ -10444,13 +10475,13 @@ Private Sub OptDistribuicao_Click()
     MskPcr.Mask = ""
     MskPcr.Text = ""
     MskPcr.Mask = pPCRmascara
-    Mskconta.Text = ""
-    CboPlanoContas.Text = ""
+    MskConta.Text = ""
+    cboPlanoContas.Text = ""
     CboPcr.Text = ""
     MskPcr.Enabled = False
     CboPcr.Enabled = False
-    Mskconta.Enabled = False
-    CboPlanoContas.Enabled = False
+    MskConta.Enabled = False
+    cboPlanoContas.Enabled = False
     TabApropriacao.TabEnabled(0) = False
     TabApropriacao.TabEnabled(1) = True
     TabApropriacao.Tab = 1
@@ -10467,7 +10498,7 @@ Private Sub TabApropriacao_Click(PreviousTab As Integer)
         DesabilitaBotoes
         CmdInsereDistribuicao.Enabled = True
     End If
-    LblValorNota.Caption = Format$(TxtValor.Text, "##,##0.00")
+    LblValorNota.Caption = Format$(txtValor.Text, "##,##0.00")
     LblValorTotalDistrib.Caption = funSomaColuna(Vetor3, 4)
     XLF_VALORTOTALDISTRIBUICAO = CDbl(LblValorTotalDistrib.Caption)
 End Sub
@@ -10531,7 +10562,7 @@ Private Sub TabNotasFiscais_Click(PreviousTab As Integer)
         XLF_VALORTOTALDUPLICATA = CDbl(LblValorTotal.Caption)
         If EntrouDesc Then
             If Vetor1(0, 0) <> Empty Then
-                LblValorLiquido1.Caption = Format$((CDbl(TxtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
+                LblValorLiquido1.Caption = Format$((CDbl(txtValor.Text) - funSomaColuna(Vetor1, 2) - CDbl(TxtDevolucao.Text)), "##,##0.00")
             End If
         End If
     ElseIf TabNotasFiscais.Tab = 2 Then
@@ -10600,7 +10631,7 @@ End Sub
 
 Private Sub TxtPercDistribuicao_LostFocus()
     If TxtPercDistribuicao.Text <> "" Then
-        TxtVldistribuicao.Text = Format$(((CDbl(TxtValor.Text) * CDbl(TxtPercDistribuicao.Text)) / 100), "##,##0.00")
+        TxtVldistribuicao.Text = Format$(((CDbl(txtValor.Text) * CDbl(TxtPercDistribuicao.Text)) / 100), "##,##0.00")
     End If
 End Sub
 
@@ -10612,11 +10643,11 @@ Private Sub txtValor_KeyPress(KeyAscii As Integer)
 End Sub
 
 Private Sub TxtValor_LostFocus()
-    If IsNumeric(TxtValor.Text) Then
-        TxtValor.Text = Format$(TxtValor.Text, "##,##0.00")
-        LblValorLiquido1.Caption = Format$(TxtValor.Text - CDbl(TxtDevolucao.Text), "##,##0.00")
+    If IsNumeric(txtValor.Text) Then
+        txtValor.Text = Format$(txtValor.Text, "##,##0.00")
+        LblValorLiquido1.Caption = Format$(txtValor.Text - CDbl(TxtDevolucao.Text), "##,##0.00")
     Else
-        TxtValor.Text = ""
+        txtValor.Text = ""
     End If
 End Sub
 
@@ -10676,7 +10707,7 @@ End Sub
 Private Sub TxtVldistribuicao_LostFocus()
     If TxtVldistribuicao.Text <> "" Then
     
-        TxtPercDistribuicao.Text = ((CDbl(TxtVldistribuicao.Text) / CDbl(TxtValor.Text)) * 100)
+        TxtPercDistribuicao.Text = ((CDbl(TxtVldistribuicao.Text) / CDbl(txtValor.Text)) * 100)
     End If
 
 End Sub
