@@ -1,5 +1,5 @@
-USE [admfin_qualidados_prod]
-GO
+-- USE [admfin_qualidados_prod]
+-- GO
 
 /****** Object:  View [dbo].[ConsFATSFaturamentoDetalhado]    Script Date: 14/10/2021 14:46:42 ******/
 SET ANSI_NULLS ON
@@ -7,7 +7,6 @@ GO
 
 SET QUOTED_IDENTIFIER ON
 GO
-
 
 CREATE OR ALTER VIEW [dbo].[ConsFATSFaturamentoDetalhado]
 AS
