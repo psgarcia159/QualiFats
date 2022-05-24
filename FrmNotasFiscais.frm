@@ -256,7 +256,7 @@ Begin VB.Form FrmNotasFiscais
          _ExtentY        =   556
          _Version        =   393216
          DateIsNull      =   -1  'True
-         Format          =   49086465
+         Format          =   98238465
          CurrentDate     =   37460
       End
       Begin VB.Label LblObservacaoDesconto 
@@ -1487,7 +1487,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   49086465
+            Format          =   98238465
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker DtpPagamento 
@@ -1500,7 +1500,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             CheckBox        =   -1  'True
-            Format          =   49086465
+            Format          =   98238465
             CurrentDate     =   37603
          End
          Begin VB.Label LblPagamento 
@@ -1606,7 +1606,7 @@ Begin VB.Form FrmNotasFiscais
       _ExtentY        =   8440
       _Version        =   393216
       Tabs            =   5
-      Tab             =   3
+      Tab             =   2
       TabsPerRow      =   5
       TabHeight       =   520
       TabCaption(0)   =   "Dados Gerais"
@@ -1632,31 +1632,30 @@ Begin VB.Form FrmNotasFiscais
       Tab(1).ControlCount=   8
       TabCaption(2)   =   "Descontos"
       TabPicture(2)   =   "FrmNotasFiscais.frx":0785
-      Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "CmdAlteraDesconto"
-      Tab(2).Control(1)=   "CmdExcluiDesconto"
-      Tab(2).Control(2)=   "CmdInsereDesconto"
-      Tab(2).Control(3)=   "TDBGrid1"
-      Tab(2).Control(4)=   "PnlDados2"
-      Tab(2).Control(5)=   "PnlDados2_2"
+      Tab(2).ControlEnabled=   -1  'True
+      Tab(2).Control(0)=   "PnlDados2_2"
+      Tab(2).Control(0).Enabled=   0   'False
+      Tab(2).Control(1)=   "PnlDados2"
+      Tab(2).Control(1).Enabled=   0   'False
+      Tab(2).Control(2)=   "TDBGrid1"
+      Tab(2).Control(2).Enabled=   0   'False
+      Tab(2).Control(3)=   "CmdInsereDesconto"
+      Tab(2).Control(3).Enabled=   0   'False
+      Tab(2).Control(4)=   "CmdExcluiDesconto"
+      Tab(2).Control(4).Enabled=   0   'False
+      Tab(2).Control(5)=   "CmdAlteraDesconto"
+      Tab(2).Control(5).Enabled=   0   'False
       Tab(2).ControlCount=   6
       TabCaption(3)   =   "Apropriação"
       TabPicture(3)   =   "FrmNotasFiscais.frx":07A1
-      Tab(3).ControlEnabled=   -1  'True
-      Tab(3).Control(0)=   "LblContrato"
-      Tab(3).Control(0).Enabled=   0   'False
-      Tab(3).Control(1)=   "CboContrato"
-      Tab(3).Control(1).Enabled=   0   'False
-      Tab(3).Control(2)=   "PnlDados3_3"
-      Tab(3).Control(2).Enabled=   0   'False
+      Tab(3).ControlEnabled=   0   'False
+      Tab(3).Control(0)=   "chbExibirContratosInativos"
+      Tab(3).Control(1)=   "FraTipoApropriacao"
+      Tab(3).Control(2)=   "TabApropriacao"
       Tab(3).Control(3)=   "PnlDados3"
-      Tab(3).Control(3).Enabled=   0   'False
-      Tab(3).Control(4)=   "TabApropriacao"
-      Tab(3).Control(4).Enabled=   0   'False
-      Tab(3).Control(5)=   "FraTipoApropriacao"
-      Tab(3).Control(5).Enabled=   0   'False
-      Tab(3).Control(6)=   "chbExibirContratosInativos"
-      Tab(3).Control(6).Enabled=   0   'False
+      Tab(3).Control(4)=   "PnlDados3_3"
+      Tab(3).Control(5)=   "CboContrato"
+      Tab(3).Control(6)=   "LblContrato"
       Tab(3).ControlCount=   7
       TabCaption(4)   =   "Documentos"
       TabPicture(4)   =   "FrmNotasFiscais.frx":07BD
@@ -1744,7 +1743,7 @@ Begin VB.Form FrmNotasFiscais
       Begin VB.CheckBox chbExibirContratosInativos 
          Caption         =   "Exibir Contratos Inativos"
          Height          =   255
-         Left            =   1080
+         Left            =   -73920
          TabIndex        =   146
          Top             =   1440
          Width           =   2895
@@ -2065,7 +2064,7 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin Threed.SSFrame FraTipoApropriacao 
          Height          =   570
-         Left            =   4800
+         Left            =   -70200
          TabIndex        =   50
          Top             =   1260
          Width           =   4350
@@ -2124,7 +2123,7 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin TabDlg.SSTab TabApropriacao 
          Height          =   2820
-         Left            =   150
+         Left            =   -74850
          TabIndex        =   41
          Top             =   1860
          Width           =   9030
@@ -2694,7 +2693,7 @@ Begin VB.Form FrmNotasFiscais
       Begin VB.CommandButton CmdAlteraDesconto 
          Caption         =   "A&lterar"
          Height          =   330
-         Left            =   -66920
+         Left            =   8080
          TabIndex        =   11
          Top             =   1370
          Width           =   1080
@@ -2726,7 +2725,7 @@ Begin VB.Form FrmNotasFiscais
       Begin VB.CommandButton CmdExcluiDesconto 
          Caption         =   "E&xcluir"
          Height          =   330
-         Left            =   -66920
+         Left            =   8080
          TabIndex        =   12
          Top             =   1770
          Width           =   1080
@@ -2734,7 +2733,7 @@ Begin VB.Form FrmNotasFiscais
       Begin VB.CommandButton CmdInsereDesconto 
          Caption         =   "I&nserir"
          Height          =   330
-         Left            =   -66920
+         Left            =   8080
          TabIndex        =   10
          Top             =   960
          Width           =   1080
@@ -2824,7 +2823,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   49086465
+            Format          =   98238465
             CurrentDate     =   37460
          End
          Begin MSComCtl2.DTPicker DtpEmissao 
@@ -2837,7 +2836,7 @@ Begin VB.Form FrmNotasFiscais
             _ExtentY        =   556
             _Version        =   393216
             DateIsNull      =   -1  'True
-            Format          =   49086465
+            Format          =   98238465
             CurrentDate     =   37460
          End
          Begin MSAdodcLib.Adodc Adodc1 
@@ -3072,7 +3071,7 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin TrueDBGrid70.TDBGrid TDBGrid1 
          Height          =   3135
-         Left            =   -74880
+         Left            =   120
          TabIndex        =   25
          Top             =   960
          Width           =   7815
@@ -3697,7 +3696,7 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin Threed.SSPanel PnlDados2 
          Height          =   360
-         Left            =   -74850
+         Left            =   150
          TabIndex        =   32
          Top             =   450
          Width           =   6705
@@ -3718,7 +3717,7 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin Threed.SSPanel PnlDados2_2 
          Height          =   360
-         Left            =   -68100
+         Left            =   6900
          TabIndex        =   33
          Top             =   450
          Width           =   2280
@@ -3739,7 +3738,7 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin Threed.SSPanel PnlDados3 
          Height          =   360
-         Left            =   150
+         Left            =   -74850
          TabIndex        =   34
          Top             =   450
          Width           =   6705
@@ -3760,7 +3759,7 @@ Begin VB.Form FrmNotasFiscais
       End
       Begin Threed.SSPanel PnlDados3_3 
          Height          =   360
-         Left            =   6900
+         Left            =   -68100
          TabIndex        =   35
          Top             =   450
          Width           =   2280
@@ -3905,7 +3904,7 @@ Begin VB.Form FrmNotasFiscais
       Begin MSDataListLib.DataCombo CboContrato 
          Bindings        =   "FrmNotasFiscais.frx":13BB
          Height          =   330
-         Left            =   1095
+         Left            =   -73905
          TabIndex        =   130
          Top             =   900
          Width           =   8085
@@ -4089,7 +4088,7 @@ Begin VB.Form FrmNotasFiscais
          EndProperty
          ForeColor       =   &H00000080&
          Height          =   180
-         Left            =   150
+         Left            =   -74850
          TabIndex        =   131
          Top             =   960
          Width           =   825
@@ -4485,7 +4484,7 @@ Sub InsereRegistroVetorDupl(VetorCampos As Variant, Vetor As XArray, Grid As TDB
     End With
 End Sub
 
-Function ExisteDistribuicao(Numchaves As Byte, coluna As Variant, Valor As Variant, Vetor As XArray, Grid As TDBGrid) As Boolean
+Function ExisteDistribuicao(Numchaves As Byte, coluna As Variant, valor As Variant, Vetor As XArray, Grid As TDBGrid) As Boolean
     Dim Cont As Integer, Achou As Boolean
     Dim x As Integer, y As Integer
     
@@ -4494,7 +4493,7 @@ Function ExisteDistribuicao(Numchaves As Byte, coluna As Variant, Valor As Varia
     ExisteDistribuicao = False
     
     While x <= Vetor.UpperBound(1)
-        If Vetor(x, coluna(0)) = CStr(Valor(0)) Then
+        If Vetor(x, coluna(0)) = CStr(valor(0)) Then
             If Numchaves = 1 Then
                 ExisteDistribuicao = True
                 x = Vetor.UpperBound(1)
@@ -4503,7 +4502,7 @@ Function ExisteDistribuicao(Numchaves As Byte, coluna As Variant, Valor As Varia
                 y = 1
                 While Achou And y <= Numchaves - 1
                     'If coluna(Y) <> Valor(Y) Then
-                    If Vetor(x, coluna(y)) <> CStr(Valor(y)) Then
+                    If Vetor(x, coluna(y)) <> CStr(valor(y)) Then
                         Achou = False
                     End If
                     y = y + 1
@@ -4533,14 +4532,14 @@ Sub HabilitaControles()
         TabApropriacao.TabEnabled(1) = True
         MskPcr.Enabled = False
         CboPcr.Enabled = False
-        Mskconta.Enabled = False
+        MskConta.Enabled = False
         CboPlanoContas.Enabled = False
     Else
         TabApropriacao.TabEnabled(0) = True
         TabApropriacao.TabEnabled(1) = False
         MskPcr.Enabled = True
         CboPcr.Enabled = True
-        Mskconta.Enabled = True
+        MskConta.Enabled = True
         CboPlanoContas.Enabled = True
     End If
 
@@ -4569,14 +4568,14 @@ Sub DesabilitaRealizado(XLT_DOCUMENTO As String, XLB_TRUEFALSE As Boolean)
             TabApropriacao.TabEnabled(1) = True
             MskPcr.Enabled = False
             CboPcr.Enabled = False
-            Mskconta.Enabled = False
+            MskConta.Enabled = False
             CboPlanoContas.Enabled = False
         Else
             TabApropriacao.TabEnabled(0) = True
             TabApropriacao.TabEnabled(1) = False
             MskPcr.Enabled = True
             CboPcr.Enabled = True
-            Mskconta.Enabled = True
+            MskConta.Enabled = True
             CboPlanoContas.Enabled = True
         End If
         CmdInsereduplicata.Enabled = False
@@ -4724,8 +4723,8 @@ Sub PreencheCampos(XForm As String)
            MskPcr.Text = ResDist!cere_cd_estruturado
            MskPcr.PromptInclude = True
            CboPcr.BoundText = MskPcr.Text
-           Mskconta.Text = ResDist!plco_cd_CodReduzido
-           CboPlanoContas.BoundText = Mskconta.Text
+           MskConta.Text = ResDist!plco_cd_CodReduzido
+           CboPlanoContas.BoundText = MskConta.Text
            CboIdentificador2.BoundText = FunNulo(ResDist!iden_cd_Projeto)
            OptApropriacao.Value = True
         End If
@@ -4823,7 +4822,7 @@ Function ChecarCamposOrelhaPrincipal() As Boolean
         End If
         If XDistribuido = "N" And OptApropriacao.Value = True Then
             If FunObrigatorioCBO(CboPcr, "Centro Custo é Obrigatório") Then Exit Function
-            If FunObrigatorioMSK(Mskconta, "Conta Contábil é Obrigatória") Then Exit Function
+            If FunObrigatorioMSK(MskConta, "Conta Contábil é Obrigatória") Then Exit Function
         End If
         
         If FunObrigatorioTXT(TxtValor, "Valor é Obrigatório") Then
@@ -4917,8 +4916,8 @@ Sub PrepararInsercao()
         MskPcr.Text = ""
         MskPcr.Mask = pPCRmascara
         CboPcr.Text = ""
-        Mskconta.Mask = ""
-        Mskconta.Text = ""
+        MskConta.Mask = ""
+        MskConta.Text = ""
         CboPlanoContas.Text = ""
         CboIdentificador2.Text = ""
         PanNumDoc.Visible = False
@@ -5080,8 +5079,8 @@ End Sub
 
 Private Sub CboPcr_Change()
     If CboPcr.Text <> "" Then
-        DatPcr.Recordset.Bookmark = CboPcr.SelectedItem
-        If DatPcr.Recordset.Fields("cere_tx_tipo") <> "A" Then
+        DatPCR.Recordset.Bookmark = CboPcr.SelectedItem
+        If DatPCR.Recordset.Fields("cere_tx_tipo") <> "A" Then
             MsgBox "Este item do Centro de Custo não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
             CboPcr.BoundText = MskPcr.Text
             CboPcr.SetFocus
@@ -5093,8 +5092,8 @@ End Sub
 
 Private Sub CboPcr2_Change()
     If CboPcr2.Text <> "" Then
-        DatPcr.Recordset.Bookmark = CboPcr2.SelectedItem
-        If DatPcr.Recordset.Fields("cere_tx_tipo") <> "A" Then
+        DatPCR.Recordset.Bookmark = CboPcr2.SelectedItem
+        If DatPCR.Recordset.Fields("cere_tx_tipo") <> "A" Then
             MsgBox "Este item do Centro de Custo não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
             CboPcr2.BoundText = MskPcr2.Text
             CboPcr2.SetFocus
@@ -5109,11 +5108,11 @@ Private Sub CboPlanoContas_Change()
         DatConta.Recordset.Bookmark = CboPlanoContas.SelectedItem
         If DatConta.Recordset.Fields("plco_tx_tipo") <> "A" Then
             MsgBox "Este item do Plano de Contas não é analítico, logo não pode ser atribuído a uma Nota.", vbCritical + vbOKOnly, "ATENÇÃO"
-            CboPlanoContas.BoundText = Mskconta.Text
+            CboPlanoContas.BoundText = MskConta.Text
             CboPlanoContas.SetFocus
             Exit Sub
         End If
-        Mskconta.Text = CboPlanoContas.BoundText
+        MskConta.Text = CboPlanoContas.BoundText
     End If
 End Sub
 
@@ -5302,25 +5301,52 @@ Private Sub CmdAltItem_Click()
 End Sub
 
 Private Sub CmdConfirmaDesconto_Click()
-    Dim XLT_SQL As String
-    Dim XLO_RECORDSET As New ADODB.Recordset
-    Dim XLT_SQL_DESC As String
-    Dim XLO_RECORDSET_DESC As New ADODB.Recordset
-    
-    XLT_SQL = "SELECT * FROM ContratosFATS WHERE cofa_cd_Codigo = " & DatContrato.Recordset.Fields("cofa_cd_Codigo").Value & ""
-    SubQOpenRecordset XLO_RECORDSET, XLT_SQL, Estatico
-    XLT_SQL_DESC = "SELECT * FROM DescontosImpostos WHERE desc_cd_desconto = " & CboDescontos.BoundText & ""
-    SubQOpenRecordset XLO_RECORDSET_DESC, XLT_SQL_DESC, Estatico
+    Dim XLT_SQL             As String
+    Dim XLO_RECORDSET       As New ADODB.Recordset
+    Dim XLT_SQL_DESC        As String
+    Dim XLO_RECORDSET_DESC  As New ADODB.Recordset
+    Dim XLO_DESCONTO        As Object
+
     
     If FunObrigatorioCBO(CboDescontos, "É necessário selecionar um desconto!") Then
         CboDescontos.SetFocus
         Exit Sub
     End If
     
-    If FunObrigatorioTXT(TxtValorDesconto, "Valor do desconto é obrigatório!") Then
+    If FunObrigatorioTXT(TxtValorDesconto, "Valor do desconto é obrigatório e deve ser maior que zero!") Then
         TxtValorDesconto.SetFocus
         Exit Sub
     End If
+    
+    '*******Verificar se o Desconto/Imposto possui conta contábil***********
+    XLT_SQL = "SELECT plco_cd_conta FROM plcDescontosImpostos " & _
+              " WHERE desc_cd_desconto = " & CboDescontos.BoundText & _
+              "   AND empr_cd_empresa = " & PCodEmpresa & ""
+              
+    SubQOpenRecordset XLO_DESCONTO, XLT_SQL, Estatico
+    
+    If Not XLO_DESCONTO.EOF Then
+        If IsNull(XLO_DESCONTO!plco_cd_conta) Or XLO_DESCONTO!plco_cd_conta = "" Then
+            MsgBox "O Desconto/Imposto não possui conta contábil.", vbCritical, "ATENÇÃO!"
+            Exit Sub
+        End If
+    Else
+        MsgBox "O Desconto/Imposto não possui conta contábil.", vbCritical, "ATENÇÃO!"
+        Exit Sub
+    End If
+    
+    XLO_DESCONTO.Close
+    '*************************************************************************
+
+    XLT_SQL = "SELECT * FROM ContratosFATS" & _
+              " WHERE cofa_cd_Codigo = " & DatContrato.Recordset.Fields("cofa_cd_Codigo").Value & ""
+              
+    SubQOpenRecordset XLO_RECORDSET, XLT_SQL, Estatico
+    
+    XLT_SQL_DESC = "SELECT * FROM DescontosImpostos" & _
+                   " WHERE desc_cd_desconto = " & CboDescontos.BoundText & ""
+                   
+    SubQOpenRecordset XLO_RECORDSET_DESC, XLT_SQL_DESC, Estatico
     
     If XLO_RECORDSET_DESC!desc_tx_tipo = "PIS" And IsNull(XLO_RECORDSET!cofa_vl_Pis) Then
         MsgBox "Imposto selecionado não foi vinculado ao contrato!", vbInformation, "INFORMAÇÃO"
@@ -5412,9 +5438,9 @@ Private Sub botao_conf_Click()
         If (XPcr = MskPcr2.Text) And (xcc = MskConta2.Text) Then
             If XDistribuicao = "I" Then
                 'InsereRegistroVetor Array(DatPcr.Recordset.Fields("cere_cd_pcr"), MskPcr2.Text, MskConta2.Text, TxtVldistribuicao.Text, (TxtPercDistribuicao.Text / 100)), Vetor3, TDBGrid3
-                subInsereRegistroVetor Array(DatPcr.Recordset.Fields("cere_cd_pcr"), MskPcr2.Text, DatConta.Recordset.Fields("plco_cd_conta"), MskConta2.Text, TxtVldistribuicao.Text, 0, TxtVldistribuicao.Text, (TxtPercDistribuicao.Text / 100), CboIdentificador.BoundText, CboIdentificador.Text), Vetor3, TDBGrid3
+                subInsereRegistroVetor Array(DatPCR.Recordset.Fields("cere_cd_pcr"), MskPcr2.Text, DatConta.Recordset.Fields("plco_cd_conta"), MskConta2.Text, TxtVldistribuicao.Text, 0, TxtVldistribuicao.Text, (TxtPercDistribuicao.Text / 100), CboIdentificador.BoundText, CboIdentificador.Text), Vetor3, TDBGrid3
             ElseIf XDistribuicao = "A" Then
-                    TDBGrid3.Columns(0).Text = DatPcr.Recordset.Fields("cere_cd_pcr")
+                    TDBGrid3.Columns(0).Text = DatPCR.Recordset.Fields("cere_cd_pcr")
                     TDBGrid3.Columns(1).Text = MskPcr2.Text
                     TDBGrid3.Columns(2).Text = DatConta.Recordset.Fields("plco_cd_conta")
                     TDBGrid3.Columns(3).Text = MskConta2.Text
@@ -5426,7 +5452,7 @@ Private Sub botao_conf_Click()
                     TDBGrid3.Update
             End If
         Else
-            If ExisteDistribuicao(2, Array(0, 2), Array(DatPcr.Recordset.Fields("cere_cd_pcr"), DatConta.Recordset.Fields("plco_cd_conta")), Vetor3, TDBGrid3) Then
+            If ExisteDistribuicao(2, Array(0, 2), Array(DatPCR.Recordset.Fields("cere_cd_pcr"), DatConta.Recordset.Fields("plco_cd_conta")), Vetor3, TDBGrid3) Then
                MsgBox "Distribuição já Cadastrada", vbCritical, "ATENÇÃO"
                If XDistribuicao = "I" Then
                   TxtVldistribuicao.SetFocus
@@ -5438,9 +5464,9 @@ Private Sub botao_conf_Click()
                End If
             Else
                 If XDistribuicao = "I" Then
-                   subInsereRegistroVetor Array(DatPcr.Recordset.Fields("cere_cd_pcr"), MskPcr2.Text, DatConta.Recordset.Fields("plco_cd_conta"), MskConta2.Text, TxtVldistribuicao.Text, 0, TxtVldistribuicao.Text, (TxtPercDistribuicao.Text / 100), CboIdentificador.BoundText, CboIdentificador.Text), Vetor3, TDBGrid3
+                   subInsereRegistroVetor Array(DatPCR.Recordset.Fields("cere_cd_pcr"), MskPcr2.Text, DatConta.Recordset.Fields("plco_cd_conta"), MskConta2.Text, TxtVldistribuicao.Text, 0, TxtVldistribuicao.Text, (TxtPercDistribuicao.Text / 100), CboIdentificador.BoundText, CboIdentificador.Text), Vetor3, TDBGrid3
                 ElseIf XDistribuicao = "A" Then
-                        TDBGrid3.Columns(0).Text = DatPcr.Recordset.Fields("cere_cd_pcr")
+                        TDBGrid3.Columns(0).Text = DatPCR.Recordset.Fields("cere_cd_pcr")
                         TDBGrid3.Columns(1).Text = MskPcr2.Text
                         TDBGrid3.Columns(2).Text = DatConta.Recordset.Fields("plco_cd_conta")
                         TDBGrid3.Columns(3).Text = MskConta2.Text
@@ -8775,7 +8801,7 @@ Private Sub CmdGravar_Click()
     Dim RESFAT2 As ADODB.Recordset
     Dim XLD_TOTALDUPLICATAS As Double
     Dim Cont As Integer
-    'On Error GoTo TrataErro
+    On Error GoTo TrataErro
     
     If FunVerificaItens = False Then
       Exit Sub
@@ -8898,7 +8924,7 @@ Private Sub CmdGravar_Click()
         Exit Sub
     End If
         
-    If XDistribuido = "N" And (MskPcr.Text = "" And Mskconta.Text = "") Then
+    If XDistribuido = "N" And (MskPcr.Text = "" And MskConta.Text = "") Then
         MsgBox "É necessário realizar Distribuição", vbCritical, "ATENÇÃO"
         Exit Sub
     ElseIf OptDistribuicao.Value = True Then
@@ -9011,11 +9037,13 @@ Private Sub CmdGravar_Click()
     ResFormulario!empr_cd_empresa = PCodEmpresa
     ResFormulario!nofi_nr_DocSubstituido = Format(TxtDocSubstituido.Text, "0000000000")
     ResFormulario!cofa_cd_codigo = FunNulo(CboContrato.BoundText)
+    
     If TxtObservacao.Text <> "" Then
-    ResFormulario!nofi_tx_observacao = TxtObservacao.Text
+        ResFormulario!nofi_tx_observacao = TxtObservacao.Text
     Else
-    ResFormulario!nofi_tx_observacao = Null
+        ResFormulario!nofi_tx_observacao = Null
     End If
+    
     ResFormulario.Update
 
     If XInserir = "I" Then
@@ -9023,7 +9051,7 @@ Private Sub CmdGravar_Click()
     End If
                
                
-       'Gera descrição de log da operação
+    'Gera descrição de log da operação
     If XInserir = "I" Then
         'Nº de Doc e Nº de Fatura que foi gerado pelo sistema:
         XFM_MATRIZNOTAFISCAL(0, 1) = XNumDoc
@@ -9113,6 +9141,7 @@ Private Sub CmdGravar_Click()
                                 " and dupl_tx_docpagrec= '" & ResFormulario!dupl_tx_DocPagRec & "' and tido_tx_nec='0' and dupl_dt_PagRec = " & FunNuloData(ResFormulario!dupl_dt_pagrec, NomeSgbd) & ""
             
             SubQOpenRecordset RESFAT2, Sql, Estatico
+            
             While Not RESFAT2.EOF
                 Sql = "DELETE FROM Lancamentos " & _
                     "WHERE lanc_cd_OrigemFin = " & RESFAT2!dupl_cd_Duplicata & " AND " & _
@@ -9157,7 +9186,7 @@ Private Sub CmdGravar_Click()
         If XInserir = "A" Then
             Conexao.Execute "DELETE from Distribuicao WHERE nofi_cd_notafiscal = " & Chave
         End If
-        Sql = "INSERT INTO Distribuicao(cere_cd_pcr,plco_cd_conta,dist_vl_valor,dist_vl_GlosaDevolucao,nofi_cd_notafiscal, iden_cd_Projeto) VALUES ('" & DatPcr.Recordset.Fields("cere_cd_pcr") & "','" & DatConta.Recordset.Fields("plco_cd_conta") & "'," & FunNuloVal(FunTrataFloat((IIf(CDbl(TxtValor.Text) - CDbl(TxtDevolucao.Text) > 0, CDbl(TxtValor.Text) - CDbl(TxtDevolucao.Text), XLD_TOTALDUPLICATAS)))) & "," & FunNuloVal(FunTrataFloat(TxtDevolucao.Text)) & "," & Chave & ", " & FunNuloBancoVal(CboIdentificador2.BoundText) & ")"
+        Sql = "INSERT INTO Distribuicao(cere_cd_pcr,plco_cd_conta,dist_vl_valor,dist_vl_GlosaDevolucao,nofi_cd_notafiscal, iden_cd_Projeto) VALUES ('" & DatPCR.Recordset.Fields("cere_cd_pcr") & "','" & DatConta.Recordset.Fields("plco_cd_conta") & "'," & FunNuloVal(FunTrataFloat((IIf(CDbl(TxtValor.Text) - CDbl(TxtDevolucao.Text) > 0, CDbl(TxtValor.Text) - CDbl(TxtDevolucao.Text), XLD_TOTALDUPLICATAS)))) & "," & FunNuloVal(FunTrataFloat(TxtDevolucao.Text)) & "," & Chave & ", " & FunNuloBancoVal(CboIdentificador2.BoundText) & ")"
         Conexao.Execute Sql
     End If
     'Conexao.CommitTrans
@@ -9327,12 +9356,12 @@ Private Sub CmdGravar_Click()
     '*          INICIO BLOCO
     '***************************************************************************************
     If XInserir = "A" Then
-        If CmdNovo.Enabled = False Then
+        If cmdNovo.Enabled = False Then
             Call CmdDesistir_Click
         End If
     Else
         XInserir = "A"
-        CmdNovo.Enabled = True
+        cmdNovo.Enabled = True
         
         If Not EntrouDesc Then
             Sql = "SELECT DescontosNF.*,DescontosImpostos.desc_tx_descricao, (DescontosNF.deen_vl_valor / NotasFiscais.nofi_vl_valor) ValorPercentual FROM DescontosNF LEFT JOIN DescontosImpostos ON DescontosNF.desc_cd_desconto = DescontosImpostos.desc_cd_desconto INNER JOIN NotasFiscais ON NotasFiscais.nofi_nr_fatura = DescontosNF.deen_nr_fatura WHERE DescontosNF.deen_nr_fatura = " & NFatura
@@ -9434,7 +9463,7 @@ Sub subEnviarEmail()
     
   Dim Cr As String * 28
   Dim Conta As String * 39
-  Dim Valor As String * 19
+  Dim valor As String * 19
   Dim percentual As String * 19
   Dim identificador As String * 39
   
@@ -9442,30 +9471,30 @@ Sub subEnviarEmail()
     
     If (OptApropriacao.Value) Then
     
-           Cr = Mid(DatPcr.Recordset("cere_cd_Estruturado").Value & " - " & DatPcr.Recordset("cere_tx_Descricao").Value, 1, 28)
+           Cr = Mid(DatPCR.Recordset("cere_cd_Estruturado").Value & " - " & DatPCR.Recordset("cere_tx_Descricao").Value, 1, 28)
            Conta = Mid(DatConta.Recordset("plco_cd_Estruturado").Value & " - " & DatConta.Recordset("plco_tx_DescContabil").Value, 1, 39)
-           Valor = Format$(Format$(TxtValor.Text, "##,##0.00"), "@@@@@@@@@@@@@@@@@@@")
+           valor = Format$(Format$(TxtValor.Text, "##,##0.00"), "@@@@@@@@@@@@@@@@@@@")
            percentual = Format$(Format$(100, "##,##0.00"), "@@@@@@@@@@@@@@@@@@@")
            identificador = CboIdentificador2.Text
     
     
-           XLT_MENSAGEM = XLT_MENSAGEM & "|" & Cr & "|" & Conta & "|" & Valor & "|" & percentual & "|" & identificador & "|" & vbCrLf
+           XLT_MENSAGEM = XLT_MENSAGEM & "|" & Cr & "|" & Conta & "|" & valor & "|" & percentual & "|" & identificador & "|" & vbCrLf
            
     Else
        TDBGrid3.MoveFirst
        
        While Not TDBGrid3.EOF
        
-           DatPcr.Refresh
-           DatPcr.Recordset.Find ("cere_cd_pcr = " & TDBGrid3.Columns(0).Text)
+           DatPCR.Refresh
+           DatPCR.Recordset.Find ("cere_cd_pcr = " & TDBGrid3.Columns(0).Text)
        
            DatConta.Refresh
            DatConta.Recordset.Find ("plco_cd_codreduzido = " & TDBGrid3.Columns(3).Text)
            
-           Cr = Mid(DatPcr.Recordset("cere_cd_Estruturado").Value & " - " & DatPcr.Recordset("cere_tx_Descricao").Value, 1, 28)
+           Cr = Mid(DatPCR.Recordset("cere_cd_Estruturado").Value & " - " & DatPCR.Recordset("cere_tx_Descricao").Value, 1, 28)
            Conta = Mid(DatConta.Recordset("plco_cd_Estruturado").Value & " - " & DatConta.Recordset("plco_tx_DescContabil").Value, 1, 39)
            
-           Valor = Format$(Format$(TDBGrid3.Columns(4).Text, "##,##0.00"), "@@@@@@@@@@@@@@@@@@@")
+           valor = Format$(Format$(TDBGrid3.Columns(4).Text, "##,##0.00"), "@@@@@@@@@@@@@@@@@@@")
            percentual = Format$(TDBGrid3.Columns(7).Text, "@@@@@@@@@@@@@@@@@@@")
            
            DatIdentificador.Refresh
@@ -9473,7 +9502,7 @@ Sub subEnviarEmail()
 
            identificador = DatIdentificador.Recordset("iden_tx_descricao").Value & " - " & Format$(DatIdentificador.Recordset("iden_vl_valor").Value, "##,##0.00")
     
-           XLT_MENSAGEM = XLT_MENSAGEM & "|" & Cr & "|" & Conta & "|" & Valor & "|" & percentual & "|" & identificador & "|" & vbCrLf
+           XLT_MENSAGEM = XLT_MENSAGEM & "|" & Cr & "|" & Conta & "|" & valor & "|" & percentual & "|" & identificador & "|" & vbCrLf
                
            TDBGrid3.MoveNext
        Wend
@@ -9837,7 +9866,7 @@ Private Sub cmdNovo_Click()
     EntrouDupl = False
     EntrouDist = False
 
-    CmdNovo.Enabled = False
+    cmdNovo.Enabled = False
     
     Vetor5.Clear
     Vetor5.ReDim 0, 0, 0, 0
@@ -10327,7 +10356,7 @@ Private Sub Form_Load()
     End If
     
     'Comum às orelhas de dados gerais e distribuição
-    subConectarControleDadosNV DatPcr, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " ORDER BY cere_cd_estruturado", Estatico
+    subConectarControleDadosNV DatPCR, "SELECT * FROM ConsGENCRcombo WHERE empr_cd_empresa = " & PCodEmpresa & " ORDER BY cere_cd_estruturado", Estatico
 
     subConectarControleDadosNV DatHistorico, "SELECT * FROM Historicos WHERE hist_tx_Tipo = 'R' ORDER BY hist_tx_descricao", Estatico
     subConectarControleDadosNV DatFornecedor, "SELECT * FROM ConsGENFornCli WHERE focl_tx_classe = 'C' and empr_cd_empresa = " & PCodEmpresa & " ORDER BY focl_tx_razaosocial ", Estatico
@@ -10549,17 +10578,17 @@ Private Sub Form_Unload(Cancel As Integer)
 End Sub
 
 Private Sub MskConta_GotFocus()
-    Call subSelecionaMSK(Mskconta)
+    Call subSelecionaMSK(MskConta)
 End Sub
 Private Sub MskConta_LostFocus()
-    If Mskconta.Text <> "" Then
+    If MskConta.Text <> "" Then
         If Mid(XGT_MSKCODREDUZIDO, 1, 1) = "0" Then
-            Mskconta.Text = Format(Mskconta.Text, XGT_MSKCODREDUZIDO)
+            MskConta.Text = Format(MskConta.Text, XGT_MSKCODREDUZIDO)
         End If
-        CboPlanoContas.BoundText = Mskconta.Text
+        CboPlanoContas.BoundText = MskConta.Text
         If CboPlanoContas.Text = "" Then
             MsgBox "Não existe item do Plano de Contas com este código reduzido.", vbCritical + vbOKOnly, "ATENÇÃO"
-            Mskconta.SetFocus
+            MskConta.SetFocus
         End If
     
     End If
@@ -10651,12 +10680,12 @@ Private Sub CmdLimparIdentif2_Click()
 End Sub
 
 Private Sub OptApropriacao_Click()
-    Mskconta.Text = ""
+    MskConta.Text = ""
     CboPlanoContas.Text = ""
     CboPcr.Text = ""
     MskPcr.Enabled = True
     CboPcr.Enabled = True
-    Mskconta.Enabled = True
+    MskConta.Enabled = True
     CboPlanoContas.Enabled = True
     TabApropriacao.TabEnabled(0) = True
     TabApropriacao.TabEnabled(1) = False
@@ -10674,12 +10703,12 @@ Private Sub OptDistribuicao_Click()
     MskPcr.Mask = ""
     MskPcr.Text = ""
     MskPcr.Mask = pPCRmascara
-    Mskconta.Text = ""
+    MskConta.Text = ""
     CboPlanoContas.Text = ""
     CboPcr.Text = ""
     MskPcr.Enabled = False
     CboPcr.Enabled = False
-    Mskconta.Enabled = False
+    MskConta.Enabled = False
     CboPlanoContas.Enabled = False
     TabApropriacao.TabEnabled(0) = False
     TabApropriacao.TabEnabled(1) = True
